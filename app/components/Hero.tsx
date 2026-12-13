@@ -173,7 +173,7 @@ export default function Hero() {
         </motion.div>
       </div>
 
-      <div className="relative z-10 w-[94%] sm:w-[90%] mx-auto flex-1 flex flex-col items-center justify-center">
+      <div className="relative z-10 w-[94%] sm:w-[90%] mx-auto flex-1 mt-10 flex flex-col items-center justify-center">
         {/* Top Pastel Role & Status Badges */}
         <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-4 w-full sm:max-w-none">
           <motion.span
