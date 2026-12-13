@@ -445,6 +445,26 @@ export default function Hero() {
             <span>Download CV</span>
           </a>
         </motion.div>
+
+        {/* Mobile / tablet centered full laughing sketch */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={isReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+          transition={{ duration: 0.65, delay: 0.5, ease: EASE }}
+          aria-hidden="true"
+          className="lg:hidden mt-7 w-full flex items-center justify-center pointer-events-none select-none"
+        >
+          <div className="relative w-full max-w-[310px] sm:max-w-[360px] aspect-[3/4]">
+            <Image
+              src="/junaid-right-sketch.png"
+              alt=""
+              fill
+              sizes="(max-width: 640px) 310px, 360px"
+              preload
+              className="object-contain object-center opacity-90"
+            />
+          </div>
+        </motion.div>
       </div>
     </section>
   );

@@ -9,6 +9,7 @@ import {
 } from "react";
 import { ArrowUpRight, CloudCog, LayoutGrid, ServerCog } from "lucide-react";
 import { motion } from "motion/react";
+import TechLogo from "./TechLogo";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const VIEWPORT = { once: true, amount: 0.15 } as const;
@@ -350,25 +351,26 @@ export default function CoreStack() {
             {activeCategory.skills.map((skill, idx) => (
               <motion.div
                 key={skill.name}
+                title={skill.name}
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.32, delay: idx * 0.03, ease: EASE }}
-                className={`group min-w-0 overflow-hidden rounded-xl border border-[#e2dfd9] bg-[#faf9f6] p-3.5 sm:p-5 flex flex-col justify-between min-h-[100px] sm:min-h-[112px] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:border-primary ${activeCategory.hoverShadow}`}
+                className={`group min-w-0 overflow-hidden rounded-xl border border-[#e2dfd9] bg-[#faf9f6] p-3.5 sm:p-5 flex flex-col items-center justify-center text-center sm:items-stretch sm:justify-between sm:text-left min-h-[96px] sm:min-h-[118px] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:border-primary ${activeCategory.hoverShadow}`}
               >
-                <div className="flex items-center justify-between gap-2 min-w-0">
-                  <span className="shrink-0 inline-flex items-center justify-center px-1.5 sm:px-2 py-0.5 rounded bg-white border border-[#e0dddc] font-mono text-[9px] sm:text-[10px] tracking-wider text-stone-600 group-hover:border-stone-400 transition-colors">
-                    {skill.code}
+                <div className="flex items-center justify-center sm:justify-between gap-2 min-w-0">
+                  <span className="shrink-0 size-10 sm:size-9 rounded-lg bg-white border border-[#e0dddc] flex items-center justify-center group-hover:border-stone-400 transition-colors">
+                    <TechLogo name={skill.name} className="size-6 sm:size-5" />
                   </span>
-                  <span className="min-w-0 truncate text-right font-mono text-[9px] sm:text-[10px] tracking-wide text-stone-400 uppercase">
+                  <span className="hidden sm:block min-w-0 truncate text-right font-mono text-[10px] tracking-wide text-stone-400 uppercase">
                     {skill.focus}
                   </span>
                 </div>
 
-                <div className="mt-3 sm:mt-4 min-w-0">
-                  <h3 className="font-sans text-[13px] sm:text-[17px] font-semibold text-primary leading-snug">
+                <div className="mt-2.5 sm:mt-4 min-w-0">
+                  <h3 className="sr-only sm:not-sr-only font-sans text-[17px] font-semibold text-primary leading-snug">
                     {skill.name}
                   </h3>
-                  <p className="mt-1 font-mono text-[10px] sm:text-xs text-stone-500">
+                  <p className="sm:mt-1 font-mono text-[11px] sm:text-xs text-stone-500">
                     {skill.experience}
                   </p>
                 </div>
