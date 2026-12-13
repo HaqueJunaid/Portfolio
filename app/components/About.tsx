@@ -4,6 +4,7 @@ import { Camera, Laptop, Monitor, UserRound } from "lucide-react";
 import { motion } from "motion/react";
 import { EASE, FOCUS_TAGS, METRICS, VIEWPORT } from "@/app/constants";
 import type { PhotoPlaceholderProps } from "@/app/types";
+import Dot from "./ui/Dot";
 
 function PhotoPlaceholder({
   icon,
@@ -109,13 +110,13 @@ export default function About() {
             <div>
               {/* Subtle notebook header bar */}
               <div className="flex items-center justify-between pb-5 mb-6 border-b border-[#efede9]">
-                <span className="font-mono text-[10px] tracking-[0.14em] uppercase text-stone-400">
+                <span className="font-mono text-[10px] sm:text-sm tracking-[0.14em] uppercase text-stone-400">
                   README.MD
                 </span>
-                <div className="flex items-center gap-1.5" aria-hidden="true">
-                  <span className="size-2 rounded-full border border-emerald-700 bg-emerald-200" />
-                  <span className="size-2 rounded-full border border-amber-700 bg-amber-200" />
-                  <span className="size-2 rounded-full border border-rose-700 bg-rose-200" />
+                <div className="flex items-center gap-1" aria-hidden="true">
+                  <Dot color="green" />
+                  <Dot color="yellow" />
+                  <Dot color="red" />
                 </div>
               </div>
 
@@ -156,7 +157,7 @@ export default function About() {
                 {METRICS.map((metric) => (
                   <div key={metric.label}>
                     <div className="flex items-center gap-2">
-                     
+
                       <span className="font-head text-md sm:text-[1.85rem] leading-none text-primary">
                         {metric.value}
                       </span>

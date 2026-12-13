@@ -14,6 +14,12 @@ import MotionProvider from "./components/MotionProvider";
 import Navbar from "./components/Navbar";
 import PencilCanvas from "./components/PencilCanvas";
 import Preloader from "./components/Preloader";
+import {
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_URL,
+} from "./constants";
 
 const AlatsiFont = Alatsi({
   variable: "--font-alatsi",
@@ -46,9 +52,22 @@ const ShadowsIntoLight = Shadows_Into_Light({
 });
 
 export const metadata: Metadata = {
-  title: "Junaid Haque — Full-Stack & DevOps Engineer",
-  description:
-    "Full-Stack Developer & DevOps Engineer building resilient, scalable web platforms and automated cloud infrastructure.",
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "/",
+    siteName: SITE_NAME,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
 };
 
 export default function RootLayout({

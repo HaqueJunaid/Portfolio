@@ -378,6 +378,37 @@ export const FAQS: FaqItem[] = [
   },
 ];
 
+export const SITE_NAME = "JUNAID.DEV";
+export const SITE_TITLE = "Junaid Haque — Full-Stack & DevOps Engineer";
+export const SITE_DESCRIPTION =
+  "Building resilient, scalable web platforms and automated cloud infrastructure—crafting seamless user experiences backed by rock-solid DevOps.";
+export const WORK_PAGE_TITLE = "Junaid Haque — Projects Showcase";
+export const WORK_PAGE_DESCRIPTION =
+  "Full-stack web platforms, automated cloud infrastructure templates, and distributed observability tools by Junaid Haque.";
+
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : "http://localhost:3000");
+
+export const OG_TECH_CHIPS: string[] = [
+  "NEXT.JS",
+  "REACT",
+  "TYPESCRIPT",
+  "NODE.JS",
+  "GO",
+  "POSTGRES",
+  "DOCKER",
+  "KUBERNETES",
+  "AWS",
+  "TERRAFORM",
+  "ANSIBLE",
+  "CI/CD",
+];
+
 export const EMAIL = "junaidcodes404@gmail.com";
 
 export const QUICK_LINKS: QuickLinkItem[] = [
