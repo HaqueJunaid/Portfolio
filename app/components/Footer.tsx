@@ -10,6 +10,7 @@ import {
   QUICK_LINKS,
   VIEWPORT_FOOTER as VIEWPORT,
 } from "@/app/constants";
+import Dot from "./ui/Dot";
 
 export default function Footer() {
   const [copied, setCopied] = useState(false);
@@ -49,10 +50,10 @@ export default function Footer() {
             <span className="font-mono text-[10px] tracking-[0.14em] uppercase text-stone-400">
               CONTACT.MD
             </span>
-            <div className="flex items-center gap-1.5" aria-hidden="true">
-              <span className="size-2 rounded-full border border-emerald-700 bg-emerald-200" />
-              <span className="size-2 rounded-full border border-amber-700 bg-amber-200" />
-              <span className="size-2 rounded-full border border-rose-700 bg-rose-200" />
+            <div className="flex items-center gap-1" aria-hidden="true">
+              <Dot color="green" />
+              <Dot color="yellow" />
+              <Dot color="red" />
             </div>
           </div>
 

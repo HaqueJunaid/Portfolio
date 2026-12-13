@@ -283,7 +283,7 @@ const Navbar = () => {
 
                     {/* Right: Dots + Desktop Contact / Mobile Hamburger */}
                     <div className="flex items-center gap-3 sm:gap-4">
-                        <div className="flex gap-1.5">
+                        <div className="flex gap-1">
                             <Dot color="green" />
                             <Dot color="yellow" />
                             <Dot color="red" />

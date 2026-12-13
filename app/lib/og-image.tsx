@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
@@ -302,6 +303,17 @@ export async function createSocialPreviewImage() {
               position: "relative",
             }}
           >
+            <img
+              src={sketchDataUri}
+              alt=""
+              width={390}
+              height={520}
+              style={{
+                objectFit: "contain",
+                marginTop: 18,
+              }}
+            />
+
             {/* Top floating sticky note */}
             <div
               style={{
@@ -335,22 +347,10 @@ export async function createSocialPreviewImage() {
                 transform: "rotate(3deg)",
                 boxShadow: "3px 3px 0 rgba(24,24,27,0.12)",
                 display: "flex",
-                zIndex: 2,
               }}
             >
               Ship. Automate. Scale.
             </div>
-
-            <img
-              src={sketchDataUri}
-              alt=""
-              width={390}
-              height={520}
-              style={{
-                objectFit: "contain",
-                marginTop: 18,
-              }}
-            />
           </div>
         </div>
       </div>
