@@ -10,102 +10,12 @@ import {
 import { ArrowUpRight, CloudCog, LayoutGrid, ServerCog } from "lucide-react";
 import { motion } from "motion/react";
 import TechLogo from "./TechLogo";
-
-const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
-const VIEWPORT = { once: true, amount: 0.15 } as const;
-
-type StackTabId = "devops" | "backend" | "frontend";
-
-interface SkillItem {
-  name: string;
-  experience: string;
-  focus: string;
-  code: string;
-}
-
-interface StackCategory {
-  id: StackTabId;
-  label: string;
-  description: string;
-  workflow: string;
-  accentDot: string;
-  accentBadge: string;
-  hoverShadow: string;
-  gridColsClass: string;
-  icon: "devops" | "backend" | "frontend";
-  skills: SkillItem[];
-}
-
-const STACK_CATEGORIES: StackCategory[] = [
-  {
-    id: "devops",
-    label: "DevOps & Cloud",
-    description:
-      "Deploying automated CI/CD pipelines, containerized architectures, and scaling multi-region cloud infrastructure.",
-    workflow: "Provision with IaC -> Containerize -> Zero-Downtime Rollout",
-    accentDot: "bg-amber-400 border-amber-800",
-    accentBadge: "bg-amber-200/80 border-amber-300/80 text-amber-950",
-    hoverShadow: "hover:shadow-[3px_3px_0_#ea580c]",
-    gridColsClass: "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5",
-    icon: "devops",
-    skills: [
-      { name: "Linux", experience: "3 yrs exp", focus: "OS & Shell", code: "LNX" },
-      { name: "Docker", experience: "2 yrs exp", focus: "Containers", code: "DCK" },
-      { name: "Kubernetes", experience: "2 yrs exp", focus: "Orchestration", code: "K8S" },
-      { name: "AWS", experience: "2 yrs exp", focus: "Cloud Infra", code: "AWS" },
-      { name: "Google Cloud", experience: "2 yrs exp", focus: "Cloud Platform", code: "GCP" },
-      { name: "Terraform", experience: "2 yrs exp", focus: "Infra as Code", code: "TFR" },
-      { name: "Ansible", experience: "3 yrs exp", focus: "Config Mgmt", code: "ANS" },
-      { name: "Jenkins", experience: "2 yrs exp", focus: "CI Automation", code: "JNK" },
-      { name: "GitLab CI", experience: "2 yrs exp", focus: "Pipelines", code: "GLB" },
-      { name: "Git & GitHub", experience: "3 yrs exp", focus: "SCM & Actions", code: "GIT" },
-    ],
-  },
-  {
-    id: "backend",
-    label: "Backend & APIs",
-    description:
-      "Designing resilient APIs, low-latency microservices, and reliable data layers built for scale.",
-    workflow: "Schema Design -> Typed Services -> Telemetry & Caching",
-    accentDot: "bg-sky-500 border-sky-800",
-    accentBadge: "bg-sky-200/80 border-sky-300/80 text-sky-950",
-    hoverShadow: "hover:shadow-[3px_3px_0_#0284c7]",
-    gridColsClass: "grid-cols-2 sm:grid-cols-4",
-    icon: "backend",
-    skills: [
-      { name: "Node.js", experience: "4 yrs exp", focus: "Runtime", code: "NOD" },
-      { name: "TypeScript", experience: "3 yrs exp", focus: "Type Safety", code: "TSX" },
-      { name: "Express.js", experience: "3 yrs exp", focus: "REST APIs", code: "EXP" },
-      { name: "Go", experience: "2 yrs exp", focus: "Microservices", code: "GOL" },
-      { name: "PostgreSQL", experience: "3 yrs exp", focus: "Relational DB", code: "SQL" },
-      { name: "MongoDB", experience: "3 yrs exp", focus: "Document DB", code: "MDB" },
-      { name: "Redis", experience: "2 yrs exp", focus: "Caching & Queues", code: "RDS" },
-      { name: "Nginx", experience: "3 yrs exp", focus: "Reverse Proxy", code: "NGX" },
-    ],
-  },
-  {
-    id: "frontend",
-    label: "Frontend & UX",
-    description:
-      "Crafting fast, accessible interfaces and component systems with tactile motion and clean ergonomics.",
-    workflow: "Design Tokens -> Accessible UI -> Edge Optimization",
-    accentDot: "bg-emerald-500 border-emerald-800",
-    accentBadge: "bg-emerald-200/80 border-emerald-300/80 text-emerald-950",
-    hoverShadow: "hover:shadow-[3px_3px_0_#059669]",
-    gridColsClass: "grid-cols-2 sm:grid-cols-4",
-    icon: "frontend",
-    skills: [
-      { name: "React.js", experience: "4 yrs exp", focus: "UI Library", code: "RCT" },
-      { name: "Next.js", experience: "3 yrs exp", focus: "App Router & SSR", code: "NXT" },
-      { name: "Tailwind CSS", experience: "3 yrs exp", focus: "Design Systems", code: "TW4" },
-      { name: "JavaScript", experience: "4 yrs exp", focus: "ESNext / DOM", code: "JS" },
-      { name: "HTML5 & CSS3", experience: "4 yrs exp", focus: "Semantics & Grid", code: "WEB" },
-      { name: "Motion & SVG", experience: "2 yrs exp", focus: "Micro-Motion", code: "SVG" },
-      { name: "Figma", experience: "2 yrs exp", focus: "UI Prototyping", code: "FIG" },
-      { name: "Accessibility", experience: "3 yrs exp", focus: "WCAG & ARIA", code: "A11Y" },
-    ],
-  },
-];
+import {
+  EASE,
+  STACK_CATEGORIES,
+  VIEWPORT_EARLY as VIEWPORT,
+} from "@/app/constants";
+import type { PillGeometry, StackCategory, StackTabId } from "@/app/types";
 
 function CategoryIcon({ icon }: { icon: StackCategory["icon"] }) {
   if (icon === "devops") {
@@ -115,15 +25,6 @@ function CategoryIcon({ icon }: { icon: StackCategory["icon"] }) {
     return <ServerCog className="size-3.5 shrink-0" aria-hidden="true" />;
   }
   return <LayoutGrid className="size-3.5 shrink-0" aria-hidden="true" />;
-}
-
-interface PillGeometry {
-  left: number;
-  top: number;
-  width: number;
-  height: number;
-  ready: boolean;
-  animate: boolean;
 }
 
 export default function CoreStack() {

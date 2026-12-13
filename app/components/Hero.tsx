@@ -6,14 +6,8 @@ import Link from "next/link";
 import { ArrowUpRight, Download, FolderGit2 } from "lucide-react";
 import { motion } from "motion/react";
 import { usePreloaderReady } from "./MotionProvider";
-
-const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
-
-interface DraggableItemProps {
-  children: React.ReactNode;
-  className?: string;
-  label: string;
-}
+import { EASE } from "@/app/constants";
+import type { DraggableItemProps } from "@/app/types";
 
 function DraggableItem({ children, className = "", label }: DraggableItemProps) {
   const [offset, setOffset] = useState({ x: 0, y: 0 });

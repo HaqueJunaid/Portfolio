@@ -1,8 +1,4 @@
-interface BageInterface {
-  label: string | number | null
-  type: "green" | "blue" | "yellow" | "numeric" | null
-  circle: boolean | null | undefined
-}
+import type { BageInterface } from "@/app/types";
 
 const Badge = ({ label, type, circle }: BageInterface) => {
   return (

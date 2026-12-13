@@ -21,10 +21,6 @@
   --font-hand: var(--font-shadows-into-light);
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 body {
   background: var(--surface);
   color: var(--primary);

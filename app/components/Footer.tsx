@@ -3,21 +3,17 @@
 import { useState } from "react";
 import { ArrowUp, ArrowUpRight, Check, Copy, Mail } from "lucide-react";
 import { motion } from "motion/react";
-
-const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
-const VIEWPORT = { once: true, amount: 0.2 } as const;
-
-const EMAIL = "junaidcodes404@gmail.com";
-
-const QUICK_LINKS = [
-  { label: "About", href: "#about" },
-  { label: "Work", href: "#work" },
-  { label: "Stack", href: "#stack" },
-  { label: "FAQs", href: "#faqs" },
-];
+import { useLenis } from "lenis/react";
+import {
+  EASE,
+  EMAIL,
+  QUICK_LINKS,
+  VIEWPORT_FOOTER as VIEWPORT,
+} from "@/app/constants";
 
 export default function Footer() {
   const [copied, setCopied] = useState(false);
+  const lenis = useLenis();
 
   const handleCopyEmail = async () => {
     try {
@@ -30,7 +26,11 @@ export default function Footer() {
   };
 
   const handleBackToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (lenis) {
+      lenis.scrollTo(0);
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   };
 
   return (

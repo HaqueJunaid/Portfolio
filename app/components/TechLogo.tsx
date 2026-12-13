@@ -1,7 +1,4 @@
-interface TechLogoProps {
-  name: string;
-  className?: string;
-}
+import type { TechLogoProps } from "@/app/types";
 
 export default function TechLogo({
   name,

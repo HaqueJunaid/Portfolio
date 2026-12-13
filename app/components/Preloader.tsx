@@ -3,24 +3,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, animate, motion, useReducedMotion } from "motion/react";
 import { usePreloaderControls } from "./MotionProvider";
-
-const STACK_CHIPS = [
-  {
-    label: "FULL-STACK",
-    className: "bg-sky-200/85 border-sky-300/80 text-sky-950 -rotate-2",
-    delay: 0.15,
-  },
-  {
-    label: "DEVOPS",
-    className: "bg-emerald-200/85 border-emerald-300/80 text-emerald-950 rotate-1",
-    delay: 0.26,
-  },
-  {
-    label: "CLOUD",
-    className: "bg-amber-200/90 border-amber-300/80 text-amber-950 -rotate-1",
-    delay: 0.36,
-  },
-];
+import { STACK_CHIPS } from "@/app/constants";
 
 export default function Preloader() {
   const [visible, setVisible] = useState(true);

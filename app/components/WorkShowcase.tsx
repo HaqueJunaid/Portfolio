@@ -5,22 +5,8 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { motion } from "motion/react";
 import { usePreloaderReady } from "./MotionProvider";
-import { FolderTab, PROJECTS, ProjectPreview } from "./ProjectFolderShared";
-
-const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
-
-const TECH_FILTERS = [
-  "All",
-  "Next.js",
-  "React.js",
-  "Node.js",
-  "OpenAI API",
-  "Docker",
-  "Terraform",
-  "AWS",
-  "Kubernetes",
-  "Go",
-];
+import { FolderTab, ProjectPreview } from "./ProjectFolderShared";
+import { EASE, PROJECTS, TECH_FILTERS } from "@/app/constants";
 
 export default function WorkShowcase() {
   const [selectedTech, setSelectedTech] = useState("All");

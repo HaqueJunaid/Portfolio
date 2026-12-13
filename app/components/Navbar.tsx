@@ -5,49 +5,16 @@ import { usePathname } from "next/navigation"
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react"
 import { ArrowUpRight, Mail, Menu, X } from "lucide-react"
 import { motion } from "motion/react"
+import { useLenis } from "lenis/react"
 import { usePreloaderReady } from "./MotionProvider"
 import Dot from "./ui/Dot"
-
-const NavLinks = [
-    {
-        label: "Home",
-        link: "/",
-        sectionId: null,
-    },
-    {
-        label: "About",
-        link: "/#about",
-        sectionId: "about",
-    },
-    {
-        label: "Work",
-        link: "/work",
-        sectionId: "work",
-    },
-    {
-        label: "Stack",
-        link: "/#stack",
-        sectionId: "stack",
-    },
-    {
-        label: "FAQS",
-        link: "/#faqs",
-        sectionId: "faqs",
-    },
-]
-
-interface PillStyle {
-    left: number
-    top: number
-    width: number
-    height: number
-    ready: boolean
-    animate: boolean
-}
+import { NAV_LINKS } from "@/app/constants"
+import type { NavLinkItem, PillStyle } from "@/app/types"
 
 const Navbar = () => {
     const pathname = usePathname()
     const isReady = usePreloaderReady()
+    const lenis = useLenis()
     const navRef = useRef<HTMLElement | null>(null)
     const linkRefs = useRef<(HTMLAnchorElement | null)[]>([])
     const hasMeasuredRef = useRef(false)
@@ -67,9 +34,9 @@ const Navbar = () => {
     const activeIndex =
         pathname === "/"
             ? activeSectionId
-                ? NavLinks.findIndex((item) => item.sectionId === activeSectionId)
+                ? NAV_LINKS.findIndex((item) => item.sectionId === activeSectionId)
                 : 0
-            : NavLinks.findIndex(
+            : NAV_LINKS.findIndex(
                   (item) =>
                       item.link !== "/" &&
                       !item.link.startsWith("/#") &&
@@ -119,7 +86,7 @@ const Navbar = () => {
     useEffect(() => {
         if (pathname !== "/") return
 
-        const sectionIds = NavLinks.map((item) => item.sectionId).filter(
+        const sectionIds = NAV_LINKS.map((item) => item.sectionId).filter(
             (id): id is string => Boolean(id)
         )
 
@@ -156,11 +123,12 @@ const Navbar = () => {
         }
     }, [pathname])
 
-    // Lock body scroll, handle Escape key, and auto-close mobile menu when resizing to desktop
+    // Lock body scroll & Lenis, handle Escape key, and auto-close mobile menu when resizing to desktop
     useEffect(() => {
         if (!mobileMenuOpen) return
 
         document.body.style.overflow = "hidden"
+        lenis?.stop()
 
         const handleKeyDown = (e: KeyboardEvent) => {
             if (e.key === "Escape") {
@@ -180,14 +148,34 @@ const Navbar = () => {
 
         return () => {
             document.body.style.overflow = ""
+            if (isReady) {
+                lenis?.start()
+            }
             window.removeEventListener("keydown", handleKeyDown)
             mq.removeEventListener("change", handleMediaChange)
         }
-    }, [mobileMenuOpen])
+    }, [mobileMenuOpen, isReady, lenis])
+
+    const scrollToTarget = (target: number | HTMLElement) => {
+        if (lenis) {
+            lenis.start()
+            lenis.scrollTo(target, {
+                offset: typeof target === "number" ? 0 : -96,
+                force: true,
+            })
+            return
+        }
+
+        if (typeof target === "number") {
+            window.scrollTo({ top: target, behavior: "smooth" })
+        } else {
+            target.scrollIntoView({ behavior: "smooth" })
+        }
+    }
 
     const handleNavClick = (
         e: React.MouseEvent<HTMLAnchorElement>,
-        item: (typeof NavLinks)[number]
+        item: NavLinkItem
     ) => {
         setMobileMenuOpen(false)
 
@@ -196,7 +184,7 @@ const Navbar = () => {
         if (item.link === "/") {
             e.preventDefault()
             setActiveSectionId(null)
-            window.scrollTo({ top: 0, behavior: "smooth" })
+            scrollToTarget(0)
             return
         }
 
@@ -205,7 +193,7 @@ const Navbar = () => {
             if (target) {
                 e.preventDefault()
                 setActiveSectionId(item.sectionId)
-                target.scrollIntoView({ behavior: "smooth" })
+                scrollToTarget(target)
             }
         }
     }
@@ -215,7 +203,7 @@ const Navbar = () => {
         if (pathname === "/") {
             e.preventDefault()
             setActiveSectionId(null)
-            window.scrollTo({ top: 0, behavior: "smooth" })
+            scrollToTarget(0)
         }
     }
 
@@ -224,7 +212,7 @@ const Navbar = () => {
         const contactEl = document.getElementById("contact")
         if (contactEl) {
             e.preventDefault()
-            contactEl.scrollIntoView({ behavior: "smooth" })
+            scrollToTarget(contactEl)
         }
     }
 
@@ -270,7 +258,7 @@ const Navbar = () => {
                                 />
                             )}
 
-                            {NavLinks.map((item, index) => {
+                            {NAV_LINKS.map((item, index) => {
                                 const isActive = index === activeIndex
                                 return (
                                     <Link
@@ -382,7 +370,7 @@ const Navbar = () => {
                         </span>
 
                         <div className="divide-y divide-[#e5e2dc] border-y border-[#e5e2dc]">
-                            {NavLinks.map((item, index) => {
+                            {NAV_LINKS.map((item, index) => {
                                 const isActive = index === activeIndex
                                 return (
                                     <Link

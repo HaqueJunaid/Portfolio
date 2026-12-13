@@ -3,40 +3,15 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Eraser, Pencil, Trash2 } from "lucide-react";
-
-interface Point {
-  x: number;
-  y: number;
-}
-
-interface TrailPoint extends Point {
-  t: number;
-}
-
-interface Stroke {
-  id: number;
-  color: string;
-  width: number;
-  points: Point[];
-  minX: number;
-  minY: number;
-  maxX: number;
-  maxY: number;
-}
-
-const TRAIL_TTL_MS = 620;
-const MAX_TRAIL_LENGTH_PX = 250;
-const ERASER_RADIUS_PX = 20;
-const EMA_ALPHA = 0.55;
-const INTERACTIVE_SELECTOR =
-  'a, button, input, textarea, select, label, [role="button"], [role="tab"], [data-no-draw]';
-
-const INK_COLORS = [
-  { label: "Graphite", value: "#18181b" },
-  { label: "Orange", value: "#ea580c" },
-  { label: "Cobalt", value: "#2563eb" },
-  { label: "Emerald", value: "#059669" },
-];
+import {
+  EMA_ALPHA,
+  ERASER_RADIUS_PX,
+  INK_COLORS,
+  INTERACTIVE_SELECTOR,
+  MAX_TRAIL_LENGTH_PX,
+  TRAIL_TTL_MS,
+} from "@/app/constants";
+import type { Point, Stroke, TrailPoint } from "@/app/types";
 
 function computeBounds(points: Point[]) {
   let minX = Infinity;

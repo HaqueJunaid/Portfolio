@@ -2,52 +2,8 @@
 
 import { Camera, Laptop, Monitor, UserRound } from "lucide-react";
 import { motion } from "motion/react";
-
-const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
-const VIEWPORT = { once: true, amount: 0.18 } as const;
-
-const METRICS = [
-  {
-    value: "4+ Yrs",
-    label: "Experience",
-    dot: "bg-emerald-500 border-emerald-800",
-  },
-  {
-    value: "5+",
-    label: "Live Systems",
-    dot: "bg-sky-500 border-sky-800",
-  },
-  {
-    value: "99.9%",
-    label: "CI Reliability",
-    dot: "bg-amber-400 border-amber-800",
-  },
-];
-
-const FOCUS_TAGS = [
-  {
-    label: "Cloud & CI/CD",
-    className: "bg-amber-200/85 border-amber-300/80 text-amber-950",
-  },
-  {
-    label: "Full-Stack Systems",
-    className: "bg-emerald-200/85 border-emerald-300/80 text-emerald-950",
-  },
-  {
-    label: "API Architecture",
-    className: "bg-sky-200/85 border-sky-300/80 text-sky-950",
-  },
-  {
-    label: "UI Craft & Motion",
-    className: "bg-rose-200/85 border-rose-300/80 text-rose-950",
-  },
-];
-
-interface PhotoPlaceholderProps {
-  icon: React.ReactNode;
-  slotLabel: string;
-  aspectClass?: string;
-}
+import { EASE, FOCUS_TAGS, METRICS, VIEWPORT } from "@/app/constants";
+import type { PhotoPlaceholderProps } from "@/app/types";
 
 function PhotoPlaceholder({
   icon,
