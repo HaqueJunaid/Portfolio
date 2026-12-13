@@ -84,16 +84,16 @@ export default function About() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="w-full px-4 py-20 sm:py-28 scroll-mt-24"
+      className="w-full px-3 sm:px-4 py-12 sm:py-18 lg:py-22 scroll-mt-24"
     >
-      <div className="w-[90%] mx-auto">
+      <div className="w-[94%] sm:w-[90%] mx-auto">
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={VIEWPORT}
           transition={{ duration: 0.5, ease: EASE }}
-          className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 sm:mb-14"
+          className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-12"
         >
           <div className="flex flex-col items-start">
             <span className="inline-flex items-center px-3 py-1 rounded-md bg-amber-200/90 border border-amber-300/80 text-amber-950 font-mono text-[11px] tracking-[0.12em] uppercase">
@@ -148,18 +148,18 @@ export default function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VIEWPORT}
             transition={{ duration: 0.55, delay: 0.08, ease: EASE }}
-            className="lg:col-span-7 bg-white border border-[#dcd8d3] rounded-xl p-7 sm:p-9 shadow-[0_3px_0_rgba(24,24,27,0.04)] flex flex-col justify-between"
+            className="lg:col-span-7 bg-white border border-[#dcd8d3] rounded-xl p-5 sm:p-8 lg:p-9 shadow-[0_3px_0_rgba(24,24,27,0.04)] flex flex-col justify-between"
           >
             <div>
               {/* Subtle notebook header bar */}
               <div className="flex items-center justify-between pb-5 mb-6 border-b border-[#efede9]">
-                <span className="font-mono text-[11px] tracking-[0.14em] uppercase text-stone-400">
-                  README.MD &mdash; JUNAID HAQUE
+                <span className="font-mono text-[10px] tracking-[0.14em] uppercase text-stone-400">
+                  README.MD
                 </span>
                 <div className="flex items-center gap-1.5" aria-hidden="true">
-                  <span className="size-2.5 rounded-full border border-emerald-700 bg-emerald-200" />
-                  <span className="size-2.5 rounded-full border border-amber-700 bg-amber-200" />
-                  <span className="size-2.5 rounded-full border border-rose-700 bg-rose-200" />
+                  <span className="size-2 rounded-full border border-emerald-700 bg-emerald-200" />
+                  <span className="size-2 rounded-full border border-amber-700 bg-amber-200" />
+                  <span className="size-2 rounded-full border border-rose-700 bg-rose-200" />
                 </div>
               </div>
 
@@ -177,7 +177,7 @@ export default function About() {
                   .
                 </p>
 
-                <p className="text-[15px] sm:text-base leading-[1.75] text-stone-600">
+                <p className="text-[13px] sm:text-base leading-[1.75] text-stone-600">
                   Over the past 4+ years, I&apos;ve built production web platforms in
                   React, Next.js, and Node.js while automating the infrastructure
                   underneath them with Terraform, Docker, Kubernetes, and AWS. I
@@ -185,7 +185,7 @@ export default function About() {
                   budgets, self-healing rollbacks, and clean developer ergonomics.
                 </p>
 
-                <p className="text-[15px] sm:text-base leading-[1.75] text-stone-600">
+                <p className="text-[13px] sm:text-base leading-[1.75] text-stone-600">
                   Whether I&apos;m architecting a multi-region CI/CD pipeline or
                   fine-tuning micro-interactions in the browser, the goal stays the
                   same: ship resilient software that feels fast, intentional, and
@@ -200,15 +200,12 @@ export default function About() {
                 {METRICS.map((metric) => (
                   <div key={metric.label}>
                     <div className="flex items-center gap-2">
-                      <span
-                        className={`hidden sm:inline-block size-2 rounded-full border ${metric.dot}`}
-                        aria-hidden="true"
-                      />
-                      <span className="font-head text-2xl sm:text-[1.85rem] leading-none text-primary">
+                     
+                      <span className="font-head text-md sm:text-[1.85rem] leading-none text-primary">
                         {metric.value}
                       </span>
                     </div>
-                    <p className="mt-1.5 font-sans text-xs sm:text-sm text-stone-500">
+                    <p className="mt-1.5 font-sans text-[10px] sm:text-sm text-stone-500">
                       {metric.label}
                     </p>
                   </div>
@@ -219,7 +216,7 @@ export default function About() {
                 {FOCUS_TAGS.map((tag) => (
                   <span
                     key={tag.label}
-                    className={`inline-flex items-center px-3 py-1.5 rounded-md border font-sans text-xs sm:text-[13px] font-medium ${tag.className}`}
+                    className={`inline-flex items-center px-3 py-1.5 rounded-md border font-sans text-[9px] sm:text-[13px] font-medium ${tag.className}`}
                   >
                     {tag.label}
                   </span>
@@ -230,14 +227,6 @@ export default function About() {
 
           {/* Right: Polaroid Placeholder Frames */}
           <div className="lg:col-span-5 flex flex-col gap-5 relative">
-            {/* Handwritten margin note for placeholders */}
-            <div className="hidden xl:flex items-center gap-1.5 absolute -top-7 right-2 text-stone-600 select-none">
-              <span className="font-hand text-lg rotate-2">
-                photos dropping soon!
-              </span>
-              <Camera className="size-3.5 text-stone-500" aria-hidden="true" />
-            </div>
-
             {/* Primary Portrait Placeholder Frame */}
             <motion.div
               initial={{ opacity: 0, y: 24 }}

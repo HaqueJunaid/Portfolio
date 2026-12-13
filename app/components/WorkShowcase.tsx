@@ -38,9 +38,9 @@ export default function WorkShowcase() {
   return (
     <section
       aria-labelledby="projects-showcase-heading"
-      className="w-full px-4 pt-12 sm:pt-16 pb-20 sm:pb-28"
+      className="w-full px-3 sm:px-4 pt-8 sm:pt-12 pb-14 sm:pb-22"
     >
-      <div className="w-[90%] mx-auto">
+      <div className="w-[94%] sm:w-[90%] mx-auto">
         {/* Page Header */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
@@ -90,7 +90,7 @@ export default function WorkShowcase() {
             </svg>
           </div>
 
-          <p className="mt-4 font-sans text-base sm:text-lg leading-relaxed text-stone-600 max-w-2xl">
+          <p className="mt-4 font-sans text-[13px] sm:text-lg leading-[1.75] sm:leading-relaxed text-stone-600 max-w-2xl">
             Full-stack web platforms, automated cloud infrastructure templates,
             and distributed observability tools&mdash;filter by technology below.
           </p>
@@ -174,20 +174,20 @@ export default function WorkShowcase() {
 
                 {/* Card Body */}
                 <div
-                  className={`h-full flex flex-col justify-between border rounded-tl-none rounded-tr-2xl rounded-b-2xl ${project.cardClass} p-6 sm:p-8 shadow-[0_4px_0_rgba(24,24,27,0.05)]`}
+                  className={`h-full flex flex-col justify-between border rounded-tl-none rounded-tr-2xl rounded-b-2xl ${project.cardClass} p-5 sm:p-8 shadow-[0_4px_0_rgba(24,24,27,0.05)]`}
                 >
                   <div>
                     {/* Top Category + Action Link */}
                     <div className="flex items-center justify-between gap-3 mb-5">
                       <span
-                        className={`font-mono text-[11px] tracking-[0.14em] uppercase ${project.categoryClass}`}
+                        className={`font-mono text-[10px] sm:text-[11px] tracking-[0.14em] uppercase ${project.categoryClass}`}
                       >
                         {project.archiveCategory}
                       </span>
 
                       <a
                         href="#contact"
-                        className={`group/cta inline-flex items-center gap-1.5 pb-0.5 border-b font-mono text-[11px] tracking-[0.12em] uppercase transition-colors ${project.ctaClass}`}
+                        className={`group/cta inline-flex items-center gap-1.5 pb-0.5 border-b font-mono text-[10px] sm:text-[11px] tracking-[0.12em] uppercase transition-colors ${project.ctaClass}`}
                       >
                         <span>{project.archiveCtaLabel}</span>
                         <ArrowUpRight
@@ -206,13 +206,13 @@ export default function WorkShowcase() {
                   {/* Bottom Info */}
                   <div className="mt-6">
                     <h2
-                      className={`font-sans text-2xl sm:text-[1.75rem] font-semibold tracking-tight ${project.titleClass}`}
+                      className={`font-sans text-xl sm:text-[1.75rem] font-semibold tracking-tight ${project.titleClass}`}
                     >
                       {project.title}
                     </h2>
 
                     <p
-                      className={`mt-2.5 font-sans text-sm sm:text-[15px] leading-[1.65] ${project.descClass}`}
+                      className={`mt-2.5 font-sans text-[13px] sm:text-[15px] leading-[1.75] sm:leading-[1.65] ${project.descClass}`}
                     >
                       {project.archiveDescription}
                     </p>
@@ -225,14 +225,14 @@ export default function WorkShowcase() {
                             key={tag}
                             type="button"
                             onClick={() => toggleFilter(tag)}
-                            className={`inline-flex items-center px-2.5 py-1 rounded-sm border font-mono text-[11px] cursor-pointer transition-opacity hover:opacity-80 ${project.tagClass}`}
+                            className={`inline-flex items-center px-2.5 py-1 rounded-sm border font-mono text-[9px] sm:text-[11px] cursor-pointer transition-opacity hover:opacity-80 ${project.tagClass}`}
                           >
                             {tag}
                           </button>
                         ) : (
                           <span
                             key={tag}
-                            className={`inline-flex items-center px-2.5 py-1 rounded-sm border font-mono text-[11px] ${project.tagClass}`}
+                            className={`inline-flex items-center px-2.5 py-1 rounded-sm border font-mono text-[9px] sm:text-[11px] ${project.tagClass}`}
                           >
                             {tag}
                           </span>

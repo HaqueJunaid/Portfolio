@@ -230,12 +230,12 @@ const Navbar = () => {
 
     return (
         <>
-            <header className="sticky top-0 z-50 w-full px-4 py-4 bg-surface/95 backdrop-blur-sm border-b-2 border-[#e0dddc]">
+            <header className="sticky top-0 z-50 w-full px-3 sm:px-4 py-3 sm:py-4 bg-surface/95 backdrop-blur-sm border-b-2 border-[#e0dddc]">
                 <motion.div
                     initial={{ opacity: 0 }}
                     animate={{ opacity: isReady ? 1 : 0 }}
                     transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                    className="w-[90%] mx-auto flex items-center justify-between gap-4 md:gap-10"
+                    className="w-[94%] sm:w-[90%] mx-auto flex items-center justify-between gap-4 md:gap-10"
                 >
                     {/* Left: Brand + Desktop Nav */}
                     <div className="flex items-center gap-6">
@@ -346,8 +346,8 @@ const Navbar = () => {
                     className="fixed inset-0 md:hidden flex flex-col justify-between"
                 >
                     {/* Overlay Top Bar */}
-                    <div className="w-full px-4 py-4 border-b-2 border-[#e0dddc] bg-[#faf9f6]">
-                        <div className="w-[90%] mx-auto flex items-center justify-between gap-4">
+                    <div className="w-full px-3 sm:px-4 py-3 sm:py-4 border-b-2 border-[#e0dddc] bg-[#faf9f6]">
+                        <div className="w-[94%] sm:w-[90%] mx-auto flex items-center justify-between gap-4">
                             <div className="flex items-center gap-3">
                                 <Link
                                     href="/"
@@ -375,7 +375,7 @@ const Navbar = () => {
                     {/* Full-Screen Link Stack */}
                     <nav
                         aria-label="Mobile primary"
-                        className="w-[90%] mx-auto flex-1 flex flex-col justify-center gap-2 py-6"
+                        className="w-[94%] sm:w-[90%] mx-auto flex-1 flex flex-col justify-center gap-2 py-6"
                     >
                         <span className="font-mono text-[11px] tracking-[0.14em] uppercase text-stone-400 mb-2">
                             INDEX / SECTIONS
@@ -422,8 +422,8 @@ const Navbar = () => {
                     </nav>
 
                     {/* Overlay Bottom Contact & Status */}
-                    <div className="w-full px-4 py-6 border-t-2 border-[#e0dddc] bg-[#faf9f6]">
-                        <div className="w-[90%] mx-auto flex flex-col gap-4">
+                    <div className="w-full px-3 sm:px-4 py-5 border-t-2 border-[#e0dddc] bg-[#faf9f6]">
+                        <div className="w-[94%] sm:w-[90%] mx-auto flex flex-col gap-4">
                             <div className="flex items-center justify-between gap-3">
                                 <span className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-emerald-200/85 border border-emerald-300/80 text-emerald-950 font-mono text-[10px] tracking-[0.12em] uppercase">
                                     <span className="relative flex size-2" aria-hidden="true">

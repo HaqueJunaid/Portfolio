@@ -34,25 +34,25 @@ export default function Footer() {
   };
 
   return (
-    <footer id="contact" className="w-full pt-10 sm:pt-14 scroll-mt-24">
+    <footer id="contact" className="w-full pt-6 sm:pt-10 scroll-mt-24">
       {/* Main CTA Card */}
-      <div className="w-full px-4">
+      <div className="w-full px-3 sm:px-4">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={VIEWPORT}
           transition={{ duration: 0.55, ease: EASE }}
-          className="w-[90%] mx-auto bg-white border border-[#dcd8d3] rounded-2xl px-6 sm:px-12 py-12 sm:py-16 shadow-[0_3px_0_rgba(24,24,27,0.04)] relative overflow-hidden"
+          className="w-[94%] sm:w-[90%] mx-auto bg-white border border-[#dcd8d3] rounded-2xl px-5 sm:px-10 py-9 sm:py-14 shadow-[0_3px_0_rgba(24,24,27,0.04)] relative overflow-hidden"
         >
           {/* Subtle Top Notebook Chrome */}
-          <div className="flex items-center justify-between pb-6 mb-8 border-b border-[#efede9]">
-            <span className="font-mono text-[11px] tracking-[0.14em] uppercase text-stone-400">
-              JUNAID.DEV // CONTACT
+          <div className="flex items-center justify-between pb-5 sm:pb-6 mb-6 sm:mb-8 border-b border-[#efede9]">
+            <span className="font-mono text-[10px] tracking-[0.14em] uppercase text-stone-400">
+              CONTACT.MD
             </span>
             <div className="flex items-center gap-1.5" aria-hidden="true">
-              <span className="size-2.5 rounded-full border border-emerald-700 bg-emerald-200" />
-              <span className="size-2.5 rounded-full border border-amber-700 bg-amber-200" />
-              <span className="size-2.5 rounded-full border border-rose-700 bg-rose-200" />
+              <span className="size-2 rounded-full border border-emerald-700 bg-emerald-200" />
+              <span className="size-2 rounded-full border border-amber-700 bg-amber-200" />
+              <span className="size-2 rounded-full border border-rose-700 bg-rose-200" />
             </div>
           </div>
 
@@ -121,7 +121,7 @@ export default function Footer() {
               </svg>
             </div>
 
-            <p className="mt-5 font-sans text-base sm:text-lg leading-relaxed text-stone-600 max-w-lg">
+            <p className="mt-5 font-sans text-[13px] sm:text-lg leading-[1.75] sm:leading-relaxed text-stone-600 max-w-lg">
               Enough talk&mdash;let&apos;s build something resilient and memorable
               together.
             </p>
@@ -188,9 +188,9 @@ export default function Footer() {
       </div>
 
       {/* Bottom Rule Strip Matching Navbar */}
-      <div className="mt-14 sm:mt-16 w-full px-4 py-5 bg-surface border-t-2 border-[#e0dddc]">
-        <div className="w-[90%] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2.5 font-mono text-[11px] sm:text-xs tracking-[0.1em] uppercase text-stone-500">
+      <div className="mt-10 sm:mt-14 w-full px-3 sm:px-4 py-4 sm:py-5 bg-surface border-t-2 border-[#e0dddc]">
+        <div className="w-[94%] sm:w-[90%] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-2.5 font-mono text-[10px] sm:text-xs tracking-[0.1em] uppercase text-stone-500">
             <span
               className="inline-block size-2 rounded-full bg-stone-900 shrink-0"
               aria-hidden="true"
@@ -213,7 +213,7 @@ export default function Footer() {
           <button
             type="button"
             onClick={handleBackToTop}
-            className="group inline-flex items-center gap-2 font-mono text-[11px] sm:text-xs tracking-[0.12em] uppercase text-stone-600 hover:text-primary transition-colors cursor-pointer"
+            className="group inline-flex items-center gap-2 font-mono text-[10px] sm:text-xs tracking-[0.12em] uppercase text-stone-600 hover:text-primary transition-colors cursor-pointer"
           >
             <span>BACK TO TOP</span>
             <ArrowUp

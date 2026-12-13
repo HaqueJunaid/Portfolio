@@ -183,9 +183,9 @@ export default function CoreStack() {
     <section
       id="stack"
       aria-labelledby="core-stack-heading"
-      className="w-full px-4 py-20 sm:py-28 scroll-mt-24"
+      className="w-full px-3 sm:px-4 py-12 sm:py-18 lg:py-22 scroll-mt-24"
     >
-      <div className="w-[90%] mx-auto">
+      <div className="w-[94%] sm:w-[90%] mx-auto">
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -325,13 +325,13 @@ export default function CoreStack() {
         >
           {/* Card Top Bar */}
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-[#efede9]">
-            <p className="font-sans text-sm sm:text-base leading-relaxed text-stone-700 max-w-2xl">
+            <p className="font-sans text-[13px] sm:text-base leading-[1.75] sm:leading-relaxed text-stone-600 sm:text-stone-700 max-w-2xl">
               {activeCategory.description}
             </p>
 
             <div className="flex items-center gap-2 self-start lg:self-center shrink-0">
               <span
-                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-md border font-mono text-[10px] tracking-[0.12em] uppercase ${activeCategory.accentBadge}`}
+                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-md border font-mono text-[9px] sm:text-[10px] tracking-[0.12em] uppercase ${activeCategory.accentBadge}`}
               >
                 <span
                   className={`size-1.5 rounded-full border ${activeCategory.accentDot}`}
@@ -365,10 +365,10 @@ export default function CoreStack() {
                 </div>
 
                 <div className="mt-3 sm:mt-4 min-w-0">
-                  <h3 className="font-sans text-sm sm:text-[17px] font-semibold text-primary leading-snug">
+                  <h3 className="font-sans text-[13px] sm:text-[17px] font-semibold text-primary leading-snug">
                     {skill.name}
                   </h3>
-                  <p className="mt-1 font-mono text-[11px] sm:text-xs text-stone-500">
+                  <p className="mt-1 font-mono text-[10px] sm:text-xs text-stone-500">
                     {skill.experience}
                   </p>
                 </div>
@@ -378,12 +378,12 @@ export default function CoreStack() {
 
           {/* Bottom Workflow Footer */}
           <div className="mt-7 pt-5 border-t border-[#efede9] flex flex-wrap items-center justify-between gap-3">
-            <span className="font-mono text-[11px] tracking-[0.1em] uppercase text-stone-500">
+            <span className="font-mono text-[10px] sm:text-[11px] tracking-[0.1em] uppercase text-stone-500">
               WORKFLOW: {activeCategory.workflow}
             </span>
             <a
               href="#work"
-              className="group inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.12em] uppercase text-stone-700 hover:text-primary transition-colors"
+              className="group inline-flex items-center gap-1.5 font-mono text-[10px] sm:text-[11px] tracking-[0.12em] uppercase text-stone-700 hover:text-primary transition-colors"
             >
               <span>See projects using this stack</span>
               <ArrowUpRight

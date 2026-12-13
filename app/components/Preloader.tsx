@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, animate, motion, useReducedMotion } from "motion/react";
 import { usePreloaderControls } from "./MotionProvider";
-import Dot from "./ui/Dot";
 
 const STACK_CHIPS = [
   {
@@ -91,7 +90,7 @@ export default function Preloader() {
 
   return (
     <AnimatePresence>
-      {visible && (
+      { visible && (
         <motion.div
           key="portfolio-preloader"
           role="status"
@@ -110,36 +109,16 @@ export default function Preloader() {
           style={{
             zIndex: 10000,
             backgroundColor: "#faf9f6",
-            backgroundImage:
-              "repeating-linear-gradient(to bottom, transparent 0px, transparent 30px, #e0dddc 31px, transparent 32px)",
           }}
-          className="fixed inset-0 flex flex-col justify-between border-b-2 border-[#e0dddc] shadow-[0_12px_40px_rgba(24,24,27,0.08)]"
+          className="fixed inset-0 flex flex-col items-center justify-center border-b-2 border-[#e0dddc] shadow-[0_12px_40px_rgba(24,24,27,0.08)]"
         >
-          {/* Top Notebook Chrome */}
-          <div className="w-full px-4 py-4 border-b-2 border-[#e0dddc] bg-[#faf9f6]/90">
-            <div className="w-[90%] mx-auto flex items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <span className="inline-block bg-stone-900 size-2.5 rounded-full" />
-                <span className="text-stone-900 font-mono text-sm tracking-wide">
-                  JUNAID.DEV
-                </span>
-              </div>
-
-              <div className="flex gap-1.5" aria-hidden="true">
-                <Dot color="green" />
-                <Dot color="yellow" />
-                <Dot color="red" />
-              </div>
-            </div>
-          </div>
-
           {/* Centered Animated Sketch & Progress Block */}
-          <div className="w-[90%] max-w-xl mx-auto flex flex-col items-center text-center px-2">
+          <div className="w-[90%] max-w-xl mx-auto flex flex-col items-center text-center">
             <motion.span
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              className="font-hand text-2xl sm:text-[1.7rem] text-stone-600 -rotate-2 mb-1 select-none"
+              className="font-hand text-lg sm:text-2xl text-stone-600 -rotate-2 mb-1 select-none"
             >
               opening notebook...
             </motion.span>
@@ -150,7 +129,7 @@ export default function Preloader() {
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                className="font-head text-5xl sm:text-7xl md:text-[4.75rem] leading-[0.95] tracking-[0.02em] uppercase text-primary select-none"
+                className="font-head text-4xl sm:text-7xl text-nowrap md:text-[4.75rem] leading-[0.95] tracking-[0.02em] uppercase text-primary select-none"
               >
                 JUNAID HAQUE
               </motion.h1>
@@ -229,7 +208,7 @@ export default function Preloader() {
                     damping: 22,
                     delay: prefersReducedMotion ? 0 : chip.delay,
                   }}
-                  className={`inline-flex items-center px-3 py-1 rounded-md border font-mono text-[10px] sm:text-[11px] tracking-[0.12em] uppercase ${chip.className}`}
+                  className={`inline-flex items-center px-1 py-1 rounded-md border font-mono text-[10px] sm:text-[11px] tracking-[0.12em] uppercase ${chip.className}`}
                 >
                   {chip.label}
                 </motion.span>
@@ -237,7 +216,7 @@ export default function Preloader() {
             </div>
 
             {/* Highlighter Progress Bar */}
-            <div className="mt-9 w-full max-w-sm">
+            <div className="mt-8 w-full max-w-sm">
               <div className="w-full bg-white border border-[#dcd8d3] rounded-[4px] p-1.5 shadow-[0_2px_0_rgba(24,24,27,0.04)]">
                 <div
                   style={{ width: `${percent}%` }}
@@ -246,7 +225,7 @@ export default function Preloader() {
               </div>
 
               <div className="mt-2.5 flex items-center justify-between font-mono text-[10px] sm:text-[11px] tracking-[0.12em] uppercase text-stone-500">
-                <span>{statusText}</span>
+                <span className="text-[10px] sm:text-md">{statusText}</span>
                 <span className="text-primary font-medium tabular-nums">
                   {String(percent).padStart(3, "0")}%
                 </span>
@@ -254,15 +233,6 @@ export default function Preloader() {
             </div>
           </div>
 
-          {/* Bottom Strip */}
-          <div className="w-full px-4 py-5 border-t border-[#e5e2dc] bg-[#faf9f6]/90">
-            <div className="w-[90%] mx-auto flex items-center justify-between gap-4 font-mono text-[10px] sm:text-[11px] tracking-[0.12em] uppercase text-stone-400">
-              <span>PORTFOLIO // FULL-STACK &amp; DEVOPS</span>
-              <span className="font-hand text-lg normal-case tracking-normal text-stone-600">
-                almost ready!
-              </span>
-            </div>
-          </div>
         </motion.div>
       )}
     </AnimatePresence>

@@ -371,16 +371,16 @@ export default function FeaturedWorks() {
     <section
       id="work"
       aria-labelledby="featured-works-heading"
-      className="w-full px-4 py-20 sm:py-28 scroll-mt-24"
+      className="w-full px-3 sm:px-4 py-12 sm:py-18 lg:py-22 scroll-mt-24"
     >
-      <div className="w-[90%] mx-auto">
+      <div className="w-[94%] sm:w-[90%] mx-auto">
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={VIEWPORT}
           transition={{ duration: 0.5, ease: EASE }}
-          className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-14 sm:mb-16"
+          className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-14"
         >
           <div className="flex flex-col items-start">
             <span className="font-mono text-[11px] tracking-[0.14em] uppercase text-stone-500">
@@ -476,7 +476,7 @@ export default function FeaturedWorks() {
                 className={`relative min-h-[75vh] sm:min-h-[80vh] flex items-center border ${project.isFlushLeft
                   ? "rounded-tl-none rounded-tr-2xl rounded-b-2xl"
                   : "rounded-2xl"
-                  } ${project.cardClass} p-7 sm:p-10 lg:p-14 shadow-[0_-8px_24px_rgba(24,24,27,0.08),0_4px_0_rgba(24,24,27,0.06)] transition-transform duration-300`}
+                  } ${project.cardClass} p-5 sm:p-10 lg:p-14 shadow-[0_-8px_24px_rgba(24,24,27,0.08),0_4px_0_rgba(24,24,27,0.06)] transition-transform duration-300`}
               >
                 <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                   {/* Left: Project Details */}
@@ -488,28 +488,28 @@ export default function FeaturedWorks() {
                     className="lg:col-span-6 flex flex-col items-start"
                   >
                     <span
-                      className={`font-mono text-[11px] tracking-[0.14em] uppercase ${project.categoryClass}`}
+                      className={`font-mono text-[10px] sm:text-[11px] tracking-[0.14em] uppercase ${project.categoryClass}`}
                     >
                       {project.category}
                     </span>
 
                     <h3
-                      className={`mt-3 font-sans text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight ${project.titleClass}`}
+                      className={`mt-2.5 sm:mt-3 font-sans text-2xl sm:text-4xl lg:text-5xl font-semibold tracking-tight ${project.titleClass}`}
                     >
                       {project.title}
                     </h3>
 
                     <p
-                      className={`mt-4 font-sans text-sm sm:text-base lg:text-lg leading-[1.7] max-w-xl ${project.descClass}`}
+                      className={`mt-3 sm:mt-4 font-sans text-[13px] sm:text-base lg:text-lg leading-[1.75] sm:leading-[1.7] max-w-xl ${project.descClass}`}
                     >
                       {project.description}
                     </p>
 
-                    <div className="mt-6 flex flex-wrap gap-2">
+                    <div className="mt-5 sm:mt-6 flex flex-wrap gap-2">
                       {project.tags.map((tag) => (
                         <span
                           key={tag}
-                          className={`inline-flex items-center px-3 py-1.5 rounded-sm border font-mono text-[11px] ${project.tagClass}`}
+                          className={`inline-flex items-center px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-sm border font-mono text-[9px] sm:text-[11px] ${project.tagClass}`}
                         >
                           {tag}
                         </span>

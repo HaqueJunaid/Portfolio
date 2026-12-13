@@ -123,7 +123,7 @@ export default function Hero() {
   return (
     <section
       aria-label="Hero"
-      className="relative w-full min-h-[calc(100svh-72px)] flex flex-col justify-between overflow-x-clip px-4 pt-6 sm:pt-10 pb-8 sm:pb-6"
+      className="relative w-full min-h-[calc(100svh-64px)] flex flex-col justify-between overflow-x-clip px-3 sm:px-4 pt-4 sm:pt-8 pb-6"
     >
       {/* Left Edge: Right Half of Cheeky Tongue-Out Sketch Looking Right */}
       <div
@@ -173,14 +173,14 @@ export default function Hero() {
         </motion.div>
       </div>
 
-      <div className="relative z-10 w-[90%] mx-auto flex-1 flex flex-col items-center justify-center">
+      <div className="relative z-10 w-[94%] sm:w-[90%] mx-auto flex-1 flex flex-col items-center justify-center">
         {/* Top Pastel Role & Status Badges */}
-        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4">
+        <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-4 w-full sm:max-w-none">
           <motion.span
             initial={{ opacity: 0, y: 12 }}
             animate={isReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
             transition={{ duration: 0.45, delay: 0.04, ease: EASE }}
-            className="inline-flex items-center px-2.5 py-1 sm:px-4 sm:py-1.5 rounded-md bg-sky-200/85 border border-sky-300/80 text-sky-950 font-mono text-[10px] sm:text-xs tracking-[0.08em] sm:tracking-[0.1em] uppercase"
+            className="inline-flex items-center px-2.5 py-1 sm:px-4 sm:py-1.5 rounded-md bg-sky-200/85 border border-sky-300/80 text-sky-950 font-mono text-[8px] sm:text-xs tracking-[0.04em] sm:tracking-[0.1em] uppercase whitespace-nowrap"
           >
             FULL-STACK &amp; DEVOPS
           </motion.span>
@@ -189,7 +189,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 12 }}
             animate={isReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
             transition={{ duration: 0.45, delay: 0.1, ease: EASE }}
-            className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 py-1 sm:px-4 sm:py-1.5 rounded-md bg-emerald-200/85 border border-emerald-300/80 text-emerald-950 font-mono text-[10px] sm:text-xs tracking-[0.08em] sm:tracking-[0.1em] uppercase"
+            className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 py-1 sm:px-4 sm:py-1.5 rounded-md bg-emerald-200/85 border border-emerald-300/80 text-emerald-950 font-mono text-[8px] sm:text-xs tracking-[0.04em] sm:tracking-[0.1em] uppercase whitespace-nowrap"
           >
             <span className="relative flex size-1.5 sm:size-2" aria-hidden="true">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-600 opacity-60" />
@@ -202,14 +202,14 @@ export default function Hero() {
             initial={{ opacity: 0, y: 12 }}
             animate={isReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
             transition={{ duration: 0.45, delay: 0.16, ease: EASE }}
-            className="inline-flex items-center px-2.5 py-1 sm:px-4 sm:py-1.5 rounded-md bg-amber-200/90 border border-amber-300/80 text-amber-950 font-mono text-[10px] sm:text-xs tracking-[0.08em] sm:tracking-[0.1em] uppercase"
+            className="inline-flex items-center px-2.5 py-1 sm:px-4 sm:py-1.5 rounded-md bg-amber-200/90 border border-amber-300/80 text-amber-950 font-mono text-[8px] sm:text-xs tracking-[0.04em] sm:tracking-[0.1em] uppercase whitespace-nowrap"
           >
             INFRA &middot; CI/CD &middot; CLOUD
           </motion.span>
         </div>
 
         {/* Name Display + Well-Spaced Hand-Drawn Annotations */}
-        <div className="relative mt-6 sm:mt-7 flex flex-col items-center w-full max-w-4xl">
+        <div className="relative mt-5 sm:mt-7 flex flex-col items-center w-full max-w-4xl">
           {/* Handwritten "hi, i'm" margin note */}
           <motion.div
             initial={{ opacity: 0, y: 8 }}
@@ -339,7 +339,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={isReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
               transition={{ duration: 0.55, delay: 0.18, ease: EASE }}
-              className="font-head text-[6rem] sm:text-8xl md:text-[7rem] lg:text-[9rem] leading-[0.94] tracking-[0.02em] uppercase text-primary text-center select-none text-wrap sm:text-nowrap"
+              className="font-head text-[4.5rem] sm:text-7xl md:text-[6.25rem] lg:text-[7.5rem] xl:text-[8.5rem] leading-[0.94] tracking-[0.02em] uppercase text-primary text-center select-none text-wrap sm:text-nowrap"
             >
               JUNAID HAQUE
             </motion.h1>
@@ -385,12 +385,12 @@ export default function Hero() {
             className="flex xl:hidden flex-wrap items-center justify-center gap-3 mt-4"
           >
             <div className="bg-[#f4c94e] px-3 py-1 shadow-[2px_2px_0_rgba(24,24,27,0.08)] -rotate-2">
-              <span className="font-hand text-base sm:text-lg text-stone-900 whitespace-nowrap">
+              <span className="font-hand text-sm sm:text-lg text-stone-900 whitespace-nowrap">
                 Code + Cloud
               </span>
             </div>
             <div className="bg-[#a8dfc1] px-3 py-1 shadow-[2px_2px_0_rgba(24,24,27,0.08)] rotate-2">
-              <span className="font-hand text-base sm:text-lg text-stone-900 whitespace-nowrap">
+              <span className="font-hand text-sm sm:text-lg text-stone-900 whitespace-nowrap">
                 Ship. Automate. Scale.
               </span>
             </div>
@@ -402,7 +402,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 16 }}
           animate={isReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
           transition={{ duration: 0.55, delay: 0.34, ease: EASE }}
-          className="mt-5 sm:mt-9 font-sans text-[15px] sm:text-xl leading-[1.65] sm:leading-[1.7] text-stone-700 text-center max-w-2xl"
+          className="mt-5 sm:mt-9 font-sans text-[13px] sm:text-xl leading-[1.7] text-stone-700 text-center max-w-2xl"
         >
           Building{" "}
           <span className="text-primary font-medium underline decoration-amber-400/80 decoration-2 underline-offset-4">

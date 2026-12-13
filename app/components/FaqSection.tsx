@@ -104,9 +104,9 @@ export default function FaqSection() {
     <section
       id="faqs"
       aria-labelledby="faqs-heading"
-      className="w-full px-4 py-20 sm:py-28 scroll-mt-24"
+      className="w-full px-3 sm:px-4 py-12 sm:py-18 lg:py-22 scroll-mt-24"
     >
-      <div className="w-[90%] mx-auto">
+      <div className="w-[94%] sm:w-[90%] mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Left: Client Note / Testimonial Card */}
           <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-4">
@@ -115,7 +115,7 @@ export default function FaqSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={VIEWPORT}
               transition={{ duration: 0.5, ease: EASE }}
-              className="bg-white border border-[#dcd8d3] rounded-2xl p-6 sm:p-8 shadow-[0_3px_0_rgba(24,24,27,0.04)]"
+              className="bg-white border border-[#dcd8d3] rounded-2xl p-5 sm:p-8 shadow-[0_3px_0_rgba(24,24,27,0.04)]"
             >
               <div className="flex items-center justify-between gap-3">
                 <span
@@ -141,7 +141,7 @@ export default function FaqSection() {
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.25, ease: EASE }}
                 >
-                  <blockquote className="mt-6 font-sans text-lg sm:text-[1.2rem] leading-[1.6] text-primary">
+                  <blockquote className="mt-6 font-sans text-base sm:text-[1.2rem] font-medium leading-[1.6] text-primary">
                     &ldquo;{activeNote.quote}&rdquo;
                   </blockquote>
 
@@ -151,10 +151,10 @@ export default function FaqSection() {
                         {activeNote.initials}
                       </div>
                       <div>
-                        <p className="font-sans text-sm sm:text-[15px] font-semibold text-primary leading-tight">
+                        <p className="font-sans text-[13px] sm:text-[15px] font-semibold text-primary leading-tight">
                           {activeNote.author}
                         </p>
-                        <p className="mt-0.5 font-mono text-xs text-stone-500">
+                        <p className="mt-0.5 font-mono text-[10px] sm:text-xs text-stone-500">
                           {activeNote.role}
                         </p>
                       </div>
@@ -270,13 +270,13 @@ export default function FaqSection() {
                         aria-expanded={isOpen}
                         aria-controls={panelId}
                         onClick={() => setOpenIndex(isOpen ? null : index)}
-                        className="w-full px-6 sm:px-7 py-5 sm:py-6 flex items-center justify-between gap-4 text-left cursor-pointer"
+                        className="w-full px-5 sm:px-7 py-4 sm:py-6 flex items-center justify-between gap-4 text-left cursor-pointer"
                       >
-                        <div className="flex items-baseline gap-3.5">
-                          <span className="font-mono text-xs text-stone-400 shrink-0">
+                        <div className="flex items-baseline gap-3 sm:gap-3.5">
+                          <span className="font-mono text-[10px] sm:text-xs text-stone-400 shrink-0">
                             {item.number}
                           </span>
-                          <span className="font-sans text-base sm:text-lg font-semibold text-primary leading-snug">
+                          <span className="font-sans text-sm sm:text-lg font-semibold text-primary leading-snug">
                             {item.question}
                           </span>
                         </div>
@@ -299,7 +299,7 @@ export default function FaqSection() {
                       }`}
                     >
                       <div className="overflow-hidden">
-                        <p className="px-6 sm:px-7 pl-12 sm:pl-14 pb-6 font-sans text-sm sm:text-[15px] leading-[1.7] text-stone-600">
+                        <p className="px-5 sm:px-7 pl-11 sm:pl-14 pb-5 sm:pb-6 font-sans text-[13px] sm:text-[15px] leading-[1.75] text-stone-600">
                           {item.answer}
                         </p>
                       </div>
