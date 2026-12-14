@@ -137,98 +137,159 @@ export default function WorkShowcase() {
         {/* Projects Grid */}
         {filteredProjects.length > 0 ? (
           <div className="mt-10 sm:mt-12 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
-            {filteredProjects.map((project, index) => (
-              <motion.article
-                key={project.id}
-                initial={{ opacity: 0, y: 24 }}
-                animate={isReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
-                transition={{
-                  duration: 0.5,
-                  delay: Math.min(0.2 + index * 0.08, 0.55),
-                  ease: EASE,
-                }}
-                className="relative pt-8 group transition-transform duration-200 hover:-translate-y-1"
-              >
-                <FolderTab
-                  label={project.tabLabel}
-                  borderBgClass={project.tabBorderBgClass}
-                  fillBgClass={project.tabFillBgClass}
-                  textClass={project.tabTextClass}
-                  positionClass="left-0"
-                  flushLeft
-                />
+            {filteredProjects.map((project, index) => {
+              const isDark = project.id === "02";
 
-                {/* Card Body */}
-                <div
-                  className={`h-full flex flex-col justify-between border rounded-tl-none rounded-tr-2xl rounded-b-2xl ${project.cardClass} p-5 sm:p-8 shadow-[0_4px_0_rgba(24,24,27,0.05)]`}
+              return (
+                <motion.article
+                  key={project.id}
+                  initial={{ opacity: 0, y: 24 }}
+                  animate={isReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+                  transition={{
+                    duration: 0.5,
+                    delay: Math.min(0.2 + index * 0.08, 0.55),
+                    ease: EASE,
+                  }}
+                  className="relative pt-[35px] group transition-transform duration-200 hover:-translate-y-1"
                 >
-                  <div>
-                    {/* Top Category + Action Link */}
-                    <div className="flex items-center justify-between gap-3 mb-5">
-                      <span
-                        className={`font-mono text-[10px] sm:text-[11px] tracking-[0.14em] uppercase ${project.categoryClass}`}
-                      >
-                        {project.archiveCategory}
-                      </span>
+                  <div
+                    aria-hidden="true"
+                    className={`hidden sm:block pointer-events-none absolute top-[28px] right-3 left-3 h-4 rounded-t-2xl border-t border-x ${
+                      isDark
+                        ? "bg-[#1f232c] border-[#353a47]"
+                        : "bg-white/70 border-stone-400/35"
+                    }`}
+                  />
 
-                      <a
-                        href="#contact"
-                        className={`group/cta inline-flex items-center gap-1.5 pb-0.5 border-b font-mono text-[10px] sm:text-[11px] tracking-[0.12em] uppercase transition-colors ${project.ctaClass}`}
+                  <FolderTab
+                    label={project.tabLabel}
+                    borderBgClass={project.tabBorderBgClass}
+                    fillBgClass={project.tabFillBgClass}
+                    textClass={project.tabTextClass}
+                    positionClass="left-0"
+                    flushLeft
+                  />
+
+                  {/* Card Body */}
+                  <div
+                    className={`relative h-full flex flex-col justify-between overflow-hidden border rounded-tl-none rounded-tr-2xl rounded-b-2xl ${project.cardClass} p-4 sm:p-7 shadow-[0_6px_0_rgba(24,24,27,0.05)]`}
+                  >
+                    {/* Subtle Paper Dot Texture */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 opacity-[0.16]"
+                      style={{
+                        backgroundImage: isDark
+                          ? "radial-gradient(rgba(255,255,255,0.22) 1px, transparent 1px)"
+                          : "radial-gradient(rgba(24,24,27,0.16) 1px, transparent 1px)",
+                        backgroundSize: "18px 18px",
+                      }}
+                    />
+
+                    <div className="relative z-10">
+                      {/* Top Dossier Strip (Desktop / Tablet only) */}
+                      <div
+                        className={`hidden sm:flex items-center justify-between gap-3 pb-3.5 mb-5 border-b border-dashed ${
+                          isDark ? "border-white/15" : "border-stone-950/15"
+                        }`}
                       >
-                        <span>{project.archiveCtaLabel}</span>
-                        <ArrowUpRight
-                          className="size-3.5 transition-transform duration-200 group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5"
-                          aria-hidden="true"
-                        />
-                      </a>
+                        <span
+                          className={`font-mono text-[10px] sm:text-[11px] tracking-[0.14em] uppercase ${project.categoryClass}`}
+                        >
+                          {project.archiveCategory}
+                        </span>
+
+                        <a
+                          href="#contact"
+                          className={`group/cta inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] border font-mono text-[10px] tracking-[0.12em] uppercase transition-all ${
+                            isDark
+                              ? "bg-amber-300 text-stone-950 border-amber-200 hover:shadow-[2px_2px_0_#ffffff]"
+                              : "bg-stone-950 text-[#faf9f6] border-stone-950 hover:shadow-[2px_2px_0_#ea580c]"
+                          }`}
+                        >
+                          <span>{project.archiveCtaLabel}</span>
+                          <ArrowUpRight
+                            className="size-3 transition-transform duration-200 group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5"
+                            aria-hidden="true"
+                          />
+                        </a>
+                      </div>
+
+                      {/* Mobile Top Row: Name + Link above image */}
+                      <div className="flex sm:hidden items-center justify-between gap-3 mb-3.5">
+                        <h2
+                          className={`font-sans text-xl font-semibold tracking-tight truncate ${project.titleClass}`}
+                        >
+                          {project.title}
+                        </h2>
+                        <a
+                          href="#contact"
+                          className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] border font-mono text-[10px] tracking-[0.1em] uppercase ${
+                            isDark
+                              ? "bg-amber-300 text-stone-950 border-amber-200"
+                              : "bg-stone-950 text-[#faf9f6] border-stone-950"
+                          }`}
+                        >
+                          <span>{project.archiveCtaLabel}</span>
+                          <ArrowUpRight className="size-3" aria-hidden="true" />
+                        </a>
+                      </div>
+
+                      {/* Preview Pocket Frame */}
+                      <div
+                        className={`rounded-xl p-1.5 border ${
+                          isDark
+                            ? "bg-white/[0.05] border-white/10"
+                            : "bg-white/55 border-stone-950/10"
+                        }`}
+                      >
+                        <div className="h-[210px] sm:h-[250px] w-full rounded-lg overflow-hidden border border-black/10 shadow-sm">
+                          <ProjectPreview variant={project.preview} />
+                        </div>
+                      </div>
                     </div>
 
-                    {/* Preview Frame */}
-                    <div className="h-[220px] sm:h-[260px] w-full rounded-xl overflow-hidden border border-black/10 shadow-sm">
-                      <ProjectPreview variant={project.preview} />
+                    {/* Bottom Info (Desktop / Tablet only — hidden on mobile) */}
+                    <div className="relative z-10 hidden sm:block mt-6">
+                      <h2
+                        className={`font-sans text-[1.75rem] font-semibold tracking-tight ${project.titleClass}`}
+                      >
+                        {project.title}
+                      </h2>
+
+                      <p
+                        className={`mt-2.5 font-sans text-[15px] leading-[1.65] ${project.descClass}`}
+                      >
+                        {project.archiveDescription}
+                      </p>
+
+                      <div className="mt-5 flex flex-wrap gap-2">
+                        {project.tags.map((tag) => {
+                          const isFilterable = TECH_FILTERS.includes(tag);
+                          return isFilterable ? (
+                            <button
+                              key={tag}
+                              type="button"
+                              onClick={() => toggleFilter(tag)}
+                              className={`inline-flex items-center px-2.5 py-1 rounded-sm border font-mono text-[11px] cursor-pointer transition-opacity hover:opacity-80 ${project.tagClass}`}
+                            >
+                              {tag}
+                            </button>
+                          ) : (
+                            <span
+                              key={tag}
+                              className={`inline-flex items-center px-2.5 py-1 rounded-sm border font-mono text-[11px] ${project.tagClass}`}
+                            >
+                              {tag}
+                            </span>
+                          );
+                        })}
+                      </div>
                     </div>
                   </div>
-
-                  {/* Bottom Info */}
-                  <div className="mt-6">
-                    <h2
-                      className={`font-sans text-xl sm:text-[1.75rem] font-semibold tracking-tight ${project.titleClass}`}
-                    >
-                      {project.title}
-                    </h2>
-
-                    <p
-                      className={`mt-2.5 font-sans text-[13px] sm:text-[15px] leading-[1.75] sm:leading-[1.65] ${project.descClass}`}
-                    >
-                      {project.archiveDescription}
-                    </p>
-
-                    <div className="mt-5 flex flex-wrap gap-2">
-                      {project.tags.map((tag) => {
-                        const isFilterable = TECH_FILTERS.includes(tag);
-                        return isFilterable ? (
-                          <button
-                            key={tag}
-                            type="button"
-                            onClick={() => toggleFilter(tag)}
-                            className={`inline-flex items-center px-2.5 py-1 rounded-sm border font-mono text-[9px] sm:text-[11px] cursor-pointer transition-opacity hover:opacity-80 ${project.tagClass}`}
-                          >
-                            {tag}
-                          </button>
-                        ) : (
-                          <span
-                            key={tag}
-                            className={`inline-flex items-center px-2.5 py-1 rounded-sm border font-mono text-[9px] sm:text-[11px] ${project.tagClass}`}
-                          >
-                            {tag}
-                          </span>
-                        );
-                      })}
-                    </div>
-                  </div>
-                </div>
-              </motion.article>
-            ))}
+                </motion.article>
+              );
+            })}
           </div>
         ) : (
           <div className="mt-12 bg-white border border-[#dcd8d3] rounded-2xl p-10 text-center">

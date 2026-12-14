@@ -8,227 +8,7 @@ import {
   PROJECTS,
   VIEWPORT_EARLY as VIEWPORT,
 } from "@/app/constants";
-import type { PreviewVariant } from "@/app/types";
-
-function ProjectPreview({ variant }: { variant: PreviewVariant }) {
-  if (variant === "wresumes") {
-    return (
-      <div className="h-full w-full bg-[#16191f] text-stone-100 p-4 flex flex-col justify-between">
-        <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
-          <div className="flex items-center gap-1.5">
-            <span className="size-2 rounded-full bg-rose-400" />
-            <span className="size-2 rounded-full bg-amber-300" />
-            <span className="size-2 rounded-full bg-emerald-400" />
-          </div>
-          <span className="font-mono text-[10px] text-stone-400">
-            wresumes.app/analyze
-          </span>
-        </div>
-        <div className="grid grid-cols-12 gap-3 my-auto py-3 items-center">
-          <div className="col-span-5 rounded-lg bg-white/5 border border-white/10 p-3 flex flex-col items-center justify-center">
-            <div className="size-16 rounded-full border-4 border-sky-400 flex items-center justify-center font-head text-xl text-white">
-              92%
-            </div>
-            <span className="mt-2 font-mono text-[9px] tracking-wider uppercase text-sky-300">
-              ATS SCORE
-            </span>
-          </div>
-          <div className="col-span-7 space-y-2.5">
-            {["Impact Metrics", "Keyword Fit", "Clarity & Layout"].map(
-              (item, idx) => (
-                <div key={item} className="space-y-1">
-                  <div className="flex justify-between font-mono text-[9px] text-stone-300">
-                    <span>{item}</span>
-                    <span>{94 - idx * 4}%</span>
-                  </div>
-                  <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
-                    <div
-                      className="h-full rounded-full bg-sky-400"
-                      style={{ width: `${94 - idx * 4}%` }}
-                    />
-                  </div>
-                </div>
-              )
-            )}
-          </div>
-        </div>
-        <div className="flex items-center justify-between font-mono text-[9px] text-emerald-300">
-          <span>+ 6 ACTIONABLE SUGGESTIONS</span>
-          <span>READY</span>
-        </div>
-      </div>
-    );
-  }
-
-  if (variant === "nooter") {
-    return (
-      <div className="h-full w-full bg-[#faf9f6] text-stone-900 p-4 flex flex-col justify-between">
-        <div className="flex items-center justify-between border-b border-stone-200 pb-2.5">
-          <span className="font-mono text-[10px] text-stone-500">
-            notes / architecture.md
-          </span>
-          <span className="font-mono text-[9px] px-1.5 py-0.5 rounded bg-stone-900 text-white">
-            CMD + K
-          </span>
-        </div>
-        <div className="grid grid-cols-12 gap-3 my-auto py-2 h-full">
-          <div className="col-span-4 border-r border-stone-200 pr-2 space-y-2 pt-1">
-            {["System Design", "Sprint Notes", "CLI Cheatsheet", "API Keys"].map(
-              (note, idx) => (
-                <div
-                  key={note}
-                  className={`px-2 py-1 rounded text-[10px] font-mono truncate ${idx === 0
-                    ? "bg-amber-200 text-stone-950 font-medium"
-                    : "text-stone-500"
-                    }`}
-                >
-                  {note}
-                </div>
-              )
-            )}
-          </div>
-          <div className="col-span-8 pt-1 space-y-2">
-            <p className="font-head text-sm text-stone-900"># Event Queue</p>
-            <div className="h-2 w-11/12 rounded bg-stone-200" />
-            <div className="h-2 w-4/5 rounded bg-stone-200" />
-            <div className="mt-2 rounded bg-stone-900 text-emerald-300 font-mono text-[9px] p-2">
-              npm run sync --instant
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (variant === "cloud") {
-    return (
-      <div
-        className="h-full w-full bg-[#f5f4ef] text-stone-900 p-4 flex flex-col justify-between"
-        style={{
-          backgroundImage: "radial-gradient(#d6d3cb 1px, transparent 1px)",
-          backgroundSize: "14px 14px",
-        }}
-      >
-        <div className="flex items-center justify-between">
-          <span className="font-mono text-[10px] uppercase tracking-wider text-stone-600 bg-white px-2 py-0.5 rounded border border-stone-300">
-            AWS MULTI-REGION VPC
-          </span>
-          <span className="inline-flex items-center gap-1.5 font-mono text-[9px] text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded">
-            <span className="size-1.5 rounded-full bg-emerald-600" />
-            HEALTHY
-          </span>
-        </div>
-        <div className="grid grid-cols-3 gap-2.5 my-auto py-3">
-          {[
-            { name: "ALB EDGE", sub: "us-east / eu-west" },
-            { name: "ECS CLUSTER", sub: "6 containers" },
-            { name: "TERRAFORM", sub: "0 drift" },
-          ].map((node) => (
-            <div
-              key={node.name}
-              className="rounded-lg bg-white border border-stone-300 p-2.5 shadow-xs flex flex-col justify-between"
-            >
-              <span className="size-2 rounded-full bg-amber-400 border border-amber-700" />
-              <div className="mt-3">
-                <p className="font-mono text-[10px] font-medium text-stone-900">
-                  {node.name}
-                </p>
-                <p className="font-sans text-[10px] text-stone-500 mt-0.5">
-                  {node.sub}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-        <div className="flex items-center justify-between font-mono text-[9px] text-stone-600">
-          <span>BLUE / GREEN DEPLOY</span>
-          <span>99.99% UPTIME</span>
-        </div>
-      </div>
-    );
-  }
-
-  if (variant === "pipeline") {
-    return (
-      <div className="h-full w-full bg-[#18181b] text-stone-100 p-4 flex flex-col justify-between">
-        <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
-          <span className="font-mono text-[10px] text-stone-300">
-            PRODUCTION PIPELINE #482
-          </span>
-          <span className="font-mono text-[9px] text-emerald-400">
-            CANARY PASSED
-          </span>
-        </div>
-        <div className="flex items-center justify-between gap-2 my-auto py-4">
-          {["BUILD", "TEST", "CANARY", "DEPLOY"].map((stage, idx) => (
-            <div key={stage} className="flex items-center gap-2 flex-1">
-              <div className="w-full rounded-md bg-white/5 border border-emerald-500/40 px-2 py-2.5 text-center">
-                <span className="inline-block size-2 rounded-full bg-emerald-400 mb-1" />
-                <p className="font-mono text-[9px] tracking-wider text-stone-200">
-                  {stage}
-                </p>
-              </div>
-              {idx < 3 && (
-                <span className="font-mono text-xs text-stone-500">&rarr;</span>
-              )}
-            </div>
-          ))}
-        </div>
-        <div className="flex items-center justify-between font-mono text-[9px] text-stone-400">
-          <span>AUTO-ROLLBACK: ARMED</span>
-          <span>DURATION: 1m 42s</span>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="h-full w-full bg-[#11161b] text-stone-100 p-4 flex flex-col justify-between">
-      <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
-        <span className="font-mono text-[10px] text-emerald-300">
-          TELEMETRY STREAM · gRPC
-        </span>
-        <span className="font-mono text-[9px] text-stone-400">LIVE</span>
-      </div>
-      <div className="my-auto py-2 space-y-3">
-        <svg viewBox="0 0 260 64" aria-hidden="true" className="w-full h-14">
-          <path
-            d="M 4 50 L 32 42 L 58 46 L 86 24 L 114 34 L 144 18 L 172 28 L 200 12 L 228 22 L 256 14"
-            fill="none"
-            stroke="#34d399"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M 4 56 L 36 52 L 72 54 L 108 44 L 144 48 L 180 38 L 216 42 L 256 36"
-            fill="none"
-            stroke="#38bdf8"
-            strokeWidth="1.75"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeOpacity="0.8"
-          />
-        </svg>
-        <div className="grid grid-cols-3 gap-2">
-          {[
-            { k: "P99 LATENCY", v: "14ms" },
-            { k: "THROUGHPUT", v: "12.4k/s" },
-            { k: "ERROR RATE", v: "0.01%" },
-          ].map((stat) => (
-            <div
-              key={stat.k}
-              className="rounded bg-white/5 border border-white/10 px-2 py-1.5"
-            >
-              <p className="font-mono text-[8px] text-stone-400">{stat.k}</p>
-              <p className="font-head text-sm text-white mt-0.5">{stat.v}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
+import { FolderTab, ProjectPreview } from "./ProjectFolderShared";
 
 export default function FeaturedWorks() {
   return (
@@ -291,123 +71,215 @@ export default function FeaturedWorks() {
         </motion.div>
 
         {/* Sticky Overlapping Folder Stack */}
-        <div className="relative flex flex-col gap-12 sm:gap-16 pb-12 sm:pb-20">
-          {PROJECTS.map((project, index) => (
-            <article
-              key={project.id}
-              style={{
-                top: `${88 + index * 28}px`,
-                zIndex: index + 1,
-              }}
-              className="sticky pt-8"
-            >
-              {/* Protruding Trapezoid File Folder Tab */}
-              <div
-                className={`absolute top-0 z-10 h-[34px] ${project.isFlushLeft ? "left-0" : project.tabOffsetClass
+        <div className="relative flex flex-col gap-10 sm:gap-16 pb-10 sm:pb-20">
+          {PROJECTS.map((project, index) => {
+            const isDark = project.id === "02";
+
+            return (
+              <article
+                key={project.id}
+                style={{
+                  top: `${88 + index * 28}px`,
+                  zIndex: index + 1,
+                }}
+                className="sticky pt-[35px]"
+              >
+                {/* Layered Back Folder Sheet Accent (subtle stacked depth) */}
+                <div
+                  aria-hidden="true"
+                  className={`hidden sm:block pointer-events-none absolute top-[28px] right-3 left-3 h-4 rounded-t-2xl border-t border-x ${
+                    isDark
+                      ? "bg-[#1f232c] border-[#353a47]"
+                      : "bg-white/70 border-stone-400/35"
                   }`}
-              >
-                <div className="relative h-full px-7 sm:px-9 flex items-center">
+                />
+
+                {/* Protruding Beveled File Folder Tab */}
+                <FolderTab
+                  label={project.tabLabel}
+                  borderBgClass={project.tabBorderBgClass}
+                  fillBgClass={project.tabFillBgClass}
+                  textClass={project.tabTextClass}
+                  positionClass={
+                    project.isFlushLeft ? "left-0" : project.tabOffsetClass
+                  }
+                  flushLeft={project.isFlushLeft}
+                />
+
+                {/* Folder Body */}
+                <div
+                  className={`relative sm:min-h-[80vh] flex flex-col justify-between border overflow-hidden ${
+                    project.isFlushLeft
+                      ? "rounded-tl-none rounded-tr-2xl rounded-b-2xl"
+                      : "rounded-2xl"
+                  } ${
+                    project.cardClass
+                  } p-4 sm:p-8 lg:p-12 shadow-[0_-10px_28px_rgba(24,24,27,0.10),0_6px_0_rgba(24,24,27,0.06)] transition-transform duration-300`}
+                >
+                  {/* Subtle Tactile Folder Paper Grain / Micro-Dot Pattern */}
                   <div
                     aria-hidden="true"
-                    className={`absolute inset-0 ${project.tabBorderBgClass} ${project.isFlushLeft ? "rounded-tl-2xl" : ""
-                      }`}
+                    className="pointer-events-none absolute inset-0 opacity-[0.18]"
                     style={{
-                      clipPath: project.isFlushLeft
-                        ? "polygon(0 0, calc(100% - 16px) 0, 100% 100%, 0 100%)"
-                        : "polygon(14px 0, calc(100% - 14px) 0, 100% 100%, 0 100%)",
+                      backgroundImage: isDark
+                        ? "radial-gradient(rgba(255,255,255,0.22) 1px, transparent 1px)"
+                        : "radial-gradient(rgba(24,24,27,0.16) 1px, transparent 1px)",
+                      backgroundSize: "18px 18px",
                     }}
                   />
+
+                  {/* Top Dossier Crease Header Strip (Desktop / Tablet only) */}
                   <div
-                    aria-hidden="true"
-                    className={`absolute top-[1px] right-[1px] bottom-0 left-[1px] ${project.tabFillBgClass} ${project.isFlushLeft ? "rounded-tl-[15px]" : ""
-                      }`}
-                    style={{
-                      clipPath: project.isFlushLeft
-                        ? "polygon(0 0, calc(100% - 15.5px) 0, 100% 100%, 0 100%)"
-                        : "polygon(13.5px 0, calc(100% - 13.5px) 0, 100% 100%, 0 100%)",
-                    }}
-                  />
-                  <span
-                    className={`relative z-10 font-mono text-[10px] sm:text-[11px] tracking-[0.14em] uppercase ${project.tabTextClass}`}
+                    className={`relative z-10 hidden sm:flex items-center justify-between gap-4 pb-4 mb-6 border-b border-dashed ${
+                      isDark ? "border-white/15" : "border-stone-950/15"
+                    }`}
                   >
-                    {project.tabLabel}
-                  </span>
-                </div>
-              </div>
+                    <div className="flex items-center gap-3">
+                      <span
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm font-mono text-[10px] tracking-[0.14em] uppercase ${
+                          isDark
+                            ? "bg-white/10 text-stone-200 border border-white/10"
+                            : "bg-white/75 text-stone-900 border border-stone-950/10"
+                        }`}
+                      >
+                        <span className="size-1.5 rounded-full bg-[#ea580c]" />
+                        FILE // {project.id}
+                      </span>
+                      <span
+                        className={`font-mono text-[11px] tracking-[0.14em] uppercase ${project.categoryClass}`}
+                      >
+                        {project.category}
+                      </span>
+                    </div>
 
-              {/* Folder Body */}
-              <div
-                className={`relative min-h-[75vh] sm:min-h-[80vh] flex items-center border ${project.isFlushLeft
-                  ? "rounded-tl-none rounded-tr-2xl rounded-b-2xl"
-                  : "rounded-2xl"
-                  } ${project.cardClass} p-5 sm:p-10 lg:p-14 shadow-[0_-8px_24px_rgba(24,24,27,0.08),0_4px_0_rgba(24,24,27,0.06)] transition-transform duration-300`}
-              >
-                <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                  {/* Left: Project Details */}
-                  <motion.div
-                    initial={{ opacity: 0, y: 18 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={VIEWPORT}
-                    transition={{ duration: 0.45, ease: EASE }}
-                    className="lg:col-span-6 flex flex-col items-start"
-                  >
-                    <span
-                      className={`font-mono text-[10px] sm:text-[11px] tracking-[0.14em] uppercase ${project.categoryClass}`}
+                    <div className="flex items-center gap-4">
+                      <span
+                        className={`inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.14em] uppercase ${
+                          isDark ? "text-emerald-300" : "text-emerald-900"
+                        }`}
+                      >
+                        <span className="size-1.5 rounded-full bg-emerald-500" />
+                        SHIPPED
+                      </span>
+                      <span
+                        className={`font-mono text-[10px] tracking-[0.14em] uppercase ${project.categoryClass}`}
+                      >
+                        0{index + 1} / 0{PROJECTS.length}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Main 2-Column Folder Interior */}
+                  <div className="relative z-10 my-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-8 lg:gap-12 items-center">
+                    {/* Left: Project Details (Mobile: Name + Link only; sm+: full dossier) */}
+                    <motion.div
+                      initial={{ opacity: 0, y: 18 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={VIEWPORT}
+                      transition={{ duration: 0.45, ease: EASE }}
+                      className="lg:col-span-6 flex flex-row sm:flex-col items-center sm:items-start justify-between gap-3 sm:gap-0"
                     >
-                      {project.category}
-                    </span>
-
-                    <h3
-                      className={`mt-2.5 sm:mt-3 font-sans text-2xl sm:text-4xl lg:text-5xl font-semibold tracking-tight ${project.titleClass}`}
-                    >
-                      {project.title}
-                    </h3>
-
-                    <p
-                      className={`mt-3 sm:mt-4 font-sans text-[13px] sm:text-base lg:text-lg leading-[1.75] sm:leading-[1.7] max-w-xl ${project.descClass}`}
-                    >
-                      {project.description}
-                    </p>
-
-                    <div className="mt-5 sm:mt-6 flex flex-wrap gap-2">
-                      {project.tags.map((tag) => (
+                      <div className="min-w-0">
                         <span
-                          key={tag}
-                          className={`inline-flex items-center px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-sm border font-mono text-[9px] sm:text-[11px] ${project.tagClass}`}
+                          className={`hidden sm:inline-block font-mono text-[11px] tracking-[0.14em] uppercase ${project.categoryClass}`}
                         >
-                          {tag}
+                          {project.category}
                         </span>
-                      ))}
-                    </div>
 
-                    <Link
-                      href={project.href}
-                      className={`group mt-8 inline-flex items-center gap-2 pb-1 border-b font-mono text-xs tracking-[0.12em] uppercase transition-colors ${project.ctaClass}`}
+                        <h3
+                          className={`sm:mt-2.5 font-sans text-xl sm:text-4xl lg:text-[3.1rem] leading-[1.1] font-semibold tracking-tight truncate sm:whitespace-normal ${project.titleClass}`}
+                        >
+                          {project.title}
+                        </h3>
+
+                        <p
+                          className={`hidden sm:block mt-4 font-sans text-base lg:text-lg leading-[1.7] max-w-xl ${project.descClass}`}
+                        >
+                          {project.description}
+                        </p>
+
+                        <div className="hidden sm:flex mt-6 flex-wrap gap-2">
+                          {project.tags.map((tag) => (
+                            <span
+                              key={tag}
+                              className={`inline-flex items-center px-3 py-1.5 rounded-sm border font-mono text-[11px] ${project.tagClass}`}
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      <Link
+                        href={project.href}
+                        className={`group shrink-0 sm:mt-8 inline-flex items-center gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded-[4px] border font-mono text-[10px] sm:text-xs tracking-[0.1em] uppercase transition-all duration-200 hover:-translate-y-0.5 ${
+                          isDark
+                            ? "bg-amber-300 text-stone-950 border-amber-200 hover:shadow-[3px_3px_0_#ffffff]"
+                            : "bg-stone-950 text-[#faf9f6] border-stone-950 hover:shadow-[3px_3px_0_#ea580c]"
+                        }`}
+                      >
+                        <span>{project.ctaLabel}</span>
+                        <ArrowUpRight
+                          className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                          aria-hidden="true"
+                        />
+                      </Link>
+                    </motion.div>
+
+                    {/* Right: Layered Preview Pocket Frame */}
+                    <motion.div
+                      initial={{ opacity: 0, scale: 0.96 }}
+                      whileInView={{ opacity: 1, scale: 1 }}
+                      viewport={VIEWPORT}
+                      transition={{ duration: 0.5, delay: 0.08, ease: EASE }}
+                      className="lg:col-span-6"
                     >
-                      <span>{project.ctaLabel}</span>
-                      <ArrowUpRight
-                        className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                        aria-hidden="true"
-                      />
-                    </Link>
-                  </motion.div>
+                      <div
+                        className={`rounded-2xl p-1.5 sm:p-2.5 border ${
+                          isDark
+                            ? "bg-white/[0.05] border-white/10"
+                            : "bg-white/55 border-stone-950/10"
+                        } shadow-sm`}
+                      >
+                        <div className="h-[220px] sm:h-[360px] lg:h-[48vh] min-h-[220px] max-h-[500px] w-full rounded-xl overflow-hidden border border-black/10 shadow-md">
+                          <ProjectPreview variant={project.preview} />
+                        </div>
 
-                  {/* Right: Framed Preview Mockup */}
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.96 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={VIEWPORT}
-                    transition={{ duration: 0.5, delay: 0.08, ease: EASE }}
-                    className="lg:col-span-6"
+                        <div
+                          className={`hidden sm:flex items-center justify-between px-2 pt-2.5 pb-0.5 font-mono text-[10px] tracking-[0.14em] uppercase ${project.categoryClass}`}
+                        >
+                          <span>PREVIEW // {project.title}</span>
+                          <span>LIVE SNAPSHOT</span>
+                        </div>
+                      </div>
+                    </motion.div>
+                  </div>
+
+                  {/* Bottom Archival Spec Footer Strip (Desktop / Tablet only) */}
+                  <div
+                    className={`relative z-10 hidden sm:flex items-end justify-between gap-4 pt-4 mt-6 border-t border-dashed ${
+                      isDark ? "border-white/15" : "border-stone-950/15"
+                    }`}
                   >
-                    <div className="h-[260px] sm:h-[360px] lg:h-[52vh] min-h-[260px] max-h-[540px] w-full rounded-xl overflow-hidden border border-black/10 shadow-md">
-                      <ProjectPreview variant={project.preview} />
+                    <div
+                      className={`flex items-center gap-3 font-mono text-[10px] tracking-[0.14em] uppercase ${project.categoryClass}`}
+                    >
+                      <span>ARCHIVAL FOLDER</span>
+                      <span aria-hidden="true">&middot;</span>
+                      <span>JUNAID HAQUE</span>
                     </div>
-                  </motion.div>
+
+                    <span
+                      aria-hidden="true"
+                      className={`font-head text-3xl lg:text-4xl leading-none select-none opacity-25 ${project.titleClass}`}
+                    >
+                      {project.id}
+                    </span>
+                  </div>
                 </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

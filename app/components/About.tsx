@@ -1,37 +1,38 @@
 "use client";
 
-import { Camera, Laptop, Monitor, UserRound } from "lucide-react";
+import Image from "next/image";
 import { motion } from "motion/react";
 import { EASE, FOCUS_TAGS, METRICS, VIEWPORT } from "@/app/constants";
-import type { PhotoPlaceholderProps } from "@/app/types";
+import type { SketchFrameProps } from "@/app/types";
 import Dot from "./ui/Dot";
 
-function PhotoPlaceholder({
-  icon,
-  slotLabel,
-  aspectClass = "aspect-[4/3]",
-}: PhotoPlaceholderProps) {
+function SketchFrame({ src, alt, sizes }: SketchFrameProps) {
   return (
-    <div
-      className={`relative ${aspectClass} w-full rounded-lg border border-dashed border-[#cfcac3] bg-[#f7f5f0] flex flex-col items-center justify-center gap-2 overflow-hidden`}
-      style={{
-        backgroundImage:
-          "radial-gradient(#d8d3cc 1px, transparent 1px)",
-        backgroundSize: "16px 16px",
-      }}
-    >
+    <div className="relative aspect-[4/3] w-full rounded-lg border border-[#dfd9d0] bg-[#faf9f6] overflow-hidden">
+      <Image
+        src={src}
+        alt={alt}
+        fill
+        sizes={sizes}
+        className="object-cover object-center"
+      />
       {/* Subtle corner crop marks */}
-      <span className="absolute top-2.5 left-2.5 size-2.5 border-t border-l border-stone-400/70" />
-      <span className="absolute top-2.5 right-2.5 size-2.5 border-t border-r border-stone-400/70" />
-      <span className="absolute bottom-2.5 left-2.5 size-2.5 border-b border-l border-stone-400/70" />
-      <span className="absolute bottom-2.5 right-2.5 size-2.5 border-b border-r border-stone-400/70" />
-
-      <div className="size-10 rounded-full bg-white/90 border border-[#dcd8d3] flex items-center justify-center text-stone-500 shadow-xs">
-        {icon}
-      </div>
-      <span className="font-mono text-[10px] tracking-[0.14em] uppercase text-stone-500 bg-surface/85 px-2 py-0.5 rounded-sm">
-        {slotLabel}
-      </span>
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute top-2.5 left-2.5 size-2.5 border-t border-l border-stone-500/45"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute top-2.5 right-2.5 size-2.5 border-t border-r border-stone-500/45"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-2.5 left-2.5 size-2.5 border-b border-l border-stone-500/45"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-2.5 right-2.5 size-2.5 border-b border-r border-stone-500/45"
+      />
     </div>
   );
 }
@@ -182,9 +183,9 @@ export default function About() {
             </div>
           </motion.div>
 
-          {/* Right: Polaroid Placeholder Frames */}
+          {/* Right: Polaroid Sketch Portrait Frames */}
           <div className="lg:col-span-5 flex flex-col gap-5 relative">
-            {/* Primary Portrait Placeholder Frame */}
+            {/* Primary Portrait Frame */}
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -192,10 +193,10 @@ export default function About() {
               transition={{ duration: 0.5, delay: 0.14, ease: EASE }}
               className="bg-white border border-[#dcd8d3] rounded-xl p-3.5 shadow-[0_3px_0_rgba(24,24,27,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#ea580c]"
             >
-              <PhotoPlaceholder
-                icon={<UserRound className="size-5" aria-hidden="true" />}
-                slotLabel="Portrait Placeholder"
-                aspectClass="aspect-[4/3]"
+              <SketchFrame
+                src="/about-main.jpg"
+                alt="Editorial graphite portrait sketch of Junaid Haque"
+                sizes="(max-width: 1024px) 92vw, 42vw"
               />
               <div className="mt-3 px-1 flex items-center justify-between font-mono text-[11px] tracking-[0.12em] uppercase text-stone-500">
                 <span>JUNAID HAQUE</span>
@@ -203,7 +204,7 @@ export default function About() {
               </div>
             </motion.div>
 
-            {/* Secondary Duo Placeholder Frames */}
+            {/* Secondary Duo Frames */}
             <div className="grid grid-cols-2 gap-4 flex-1">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -212,13 +213,13 @@ export default function About() {
                 transition={{ duration: 0.45, delay: 0.22, ease: EASE }}
                 className="bg-white border border-[#dcd8d3] rounded-xl p-3 shadow-[0_3px_0_rgba(24,24,27,0.04)] flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[3px_3px_0_#18181b]"
               >
-                <PhotoPlaceholder
-                  icon={<Laptop className="size-4" aria-hidden="true" />}
-                  slotLabel="Photo Slot 02"
-                  aspectClass="aspect-[4/3]"
+                <SketchFrame
+                  src="/about-second.jpg"
+                  alt="Graphite sketch of Junaid relaxed outdoors"
+                  sizes="(max-width: 1024px) 46vw, 20vw"
                 />
                 <p className="mt-2.5 px-0.5 font-mono text-[10px] sm:text-[11px] tracking-[0.12em] uppercase text-stone-500">
-                  IN THE FLOW
+                  OFF THE CLOCK
                 </p>
               </motion.div>
 
@@ -229,13 +230,13 @@ export default function About() {
                 transition={{ duration: 0.45, delay: 0.28, ease: EASE }}
                 className="bg-white border border-[#dcd8d3] rounded-xl p-3 shadow-[0_3px_0_rgba(24,24,27,0.04)] flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[3px_3px_0_#18181b]"
               >
-                <PhotoPlaceholder
-                  icon={<Monitor className="size-4" aria-hidden="true" />}
-                  slotLabel="Photo Slot 03"
-                  aspectClass="aspect-[4/3]"
+                <SketchFrame
+                  src="/about-third.jpg"
+                  alt="Graphite sketch of Junaid in a black suit"
+                  sizes="(max-width: 1024px) 46vw, 20vw"
                 />
                 <p className="mt-2.5 px-0.5 font-mono text-[10px] sm:text-[11px] tracking-[0.12em] uppercase text-stone-500">
-                  DESK SETUP
+                  AFTER HOURS
                 </p>
               </motion.div>
             </div>

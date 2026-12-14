@@ -52,10 +52,10 @@ export interface FocusTagItem {
   className: string;
 }
 
-export interface PhotoPlaceholderProps {
-  icon: ReactNode;
-  slotLabel: string;
-  aspectClass?: string;
+export interface SketchFrameProps {
+  src: string;
+  alt: string;
+  sizes: string;
 }
 
 export type StackTabId = "devops" | "backend" | "frontend";

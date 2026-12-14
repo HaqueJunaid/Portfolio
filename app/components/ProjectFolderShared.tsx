@@ -9,8 +9,8 @@ export function FolderTab({
   flushLeft = false,
 }: FolderTabProps) {
   return (
-    <div className={`absolute top-0 z-10 h-[34px] ${positionClass}`}>
-      <div className="relative h-full px-7 sm:px-9 flex items-center">
+    <div className={`absolute top-0 z-10 h-[36px] ${positionClass}`}>
+      <div className="relative h-full px-6 sm:px-9 flex items-center gap-2">
         <div
           aria-hidden="true"
           className={`absolute inset-0 ${borderBgClass} ${
@@ -18,7 +18,7 @@ export function FolderTab({
           }`}
           style={{
             clipPath: flushLeft
-              ? "polygon(0 0, calc(100% - 16px) 0, 100% 100%, 0 100%)"
+              ? "polygon(0 0, calc(100% - 18px) 0, 100% 100%, 0 100%)"
               : "polygon(14px 0, calc(100% - 14px) 0, 100% 100%, 0 100%)",
           }}
         />
@@ -29,9 +29,18 @@ export function FolderTab({
           }`}
           style={{
             clipPath: flushLeft
-              ? "polygon(0 0, calc(100% - 15.5px) 0, 100% 100%, 0 100%)"
+              ? "polygon(0 0, calc(100% - 17.5px) 0, 100% 100%, 0 100%)"
               : "polygon(13.5px 0, calc(100% - 13.5px) 0, 100% 100%, 0 100%)",
           }}
+        />
+        {/* Subtle top lip highlight inside folder tab */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-[2px] left-5 right-6 h-[1px] bg-white/35"
+        />
+        <span
+          aria-hidden="true"
+          className={`relative z-10 size-1.5 rounded-full bg-current opacity-55 ${textClass}`}
         />
         <span
           className={`relative z-10 font-mono text-[10px] sm:text-[11px] tracking-[0.14em] uppercase ${textClass}`}
